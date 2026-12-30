@@ -1,4 +1,4 @@
-{
+function openBar(){
 const $=q=>document.querySelector(q),S=window.SERIES,by=id=>S.find(s=>s.id===id),HOME="/";
 // bottle outlines: [path, top of neck, middle of label, liquid level]
 const B={
@@ -92,3 +92,5 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(do
 // Look for new series websites, and light up their bottles when they're online.
 if(location.hostname.endsWith("github.io")||window.PROBE)Promise.all(S.filter(s=>!s.live).map(s=>fetch(`/${s.id}/`,{method:"HEAD"}).then(r=>{if(r.ok){s.live=1;s.pic=`/${s.id}/img/preview.jpg`;return 1}}).catch(()=>0))).then(r=>r.some(Boolean)&&(draw(),dlg.open&&route()));
 }
+// if one of the files got lost on the way, ask for it once more before opening
+Promise.all([["SERIES","series.js"],["REGULARS","regulars.js"]].filter(f=>!window[f[0]]).map(f=>new Promise(done=>{const s=document.createElement("script");s.src=f[1]+"?again="+Date.now();s.onload=s.onerror=done;document.head.append(s)}))).then(()=>window.SERIES&&window.REGULARS&&openBar());
