@@ -130,3 +130,11 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bor
 @media(prefers-reduced-motion:no-preference){@keyframes gleam{35%{filter:drop-shadow(0 0 13px var(--c)) brightness(1.28);transform:translateY(-5px) rotate(-1.500deg)}65%{filter:drop-shadow(0 0 13px var(--c)) brightness(1.2);transform:translateY(-3px) rotate(1.500deg)}}.fizz .bt{animation:gleam 2.2s ease-in-out}}
 .bt.wide{width:100%;height:calc(1.94*min(88cqw,124px));aspect-ratio:auto}
 .shelf .gl .pet{left:-16px}
+
+/* message Luci */
+.note{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,64px);padding-inline:16px;background:radial-gradient(70% 90% at 50% 40%,#8a2359,transparent 75%),var(--plum)}
+.noteglass{flex:none;width:clamp(118px,32vw,230px);height:auto;filter:drop-shadow(0 0 22px #ff6b9d66)}
+.notein{display:grid;justify-items:center;gap:14px;text-align:center;max-width:340px}
+.lucisign{width:min(100%,230px);height:auto;overflow:visible;filter:drop-shadow(0 0 9px #ff6b9d88)}.lucisign text{font:84px var(--h);fill:#fff0d2}.notein>img{width:min(100%,250px);height:auto}
+.note .go{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 22px}.note .go svg{flex:none;width:24px;height:24px;fill:currentColor}
+@media(max-width:420px){.note .go{font-size:16px;padding:8px 14px;line-height:1.2}}
