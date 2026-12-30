@@ -49,17 +49,17 @@ const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass a
 const glasses=()=>{const n=(24-(S.length+1)%24)%24;return n?glass.repeat(n-1)+glass.replace("</li>",pet("glass")+"</li>"):""};
 let mood=0;
 const store={get(k){try{return JSON.parse(localStorage.getItem("vp-"+k))}catch{return null}},set(k,v){try{localStorage.setItem("vp-"+k,JSON.stringify(v))}catch{}}};
-const R=window.REGULARS,met=new Set((store.get("met")||[]).filter(k=>R[k])),pet=at=>Object.keys(R).filter(k=>R[k].at===at).map(k=>`<button class="pet p-${k}" data-pet="${k}" aria-label="${R[k].name}"><svg viewBox="0 0 60 60" aria-hidden="true">${R[k].art}</svg></button>`).join("");
+const R=window.REGULARS,ALL=Object.keys(R).length,met=new Set((store.get("met")||[]).filter(k=>R[k])),pet=at=>Object.keys(R).filter(k=>R[k].at===at).map(k=>`<button class="pet ${R[k].cat?"kit":""} p-${k}" data-pet="${k}" aria-label="${R[k].name}"><svg viewBox="0 0 60 60" aria-hidden="true">${R[k].art}</svg></button>`).join("");
 function draw(){
  $(".shelf").innerHTML=[...S].sort((a,b)=>b.live-a.live).concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${bottle(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}${s.id===store.get("usual")?"<em>Your usual</em>":""}</span></button>${pet(s.id)}</li>`).join("")+glasses();guests();
  $(".cards").innerHTML=S.filter(s=>s.live).map(s=>`<a class="card" href="${url(s)}"><img src="${img(s)}" alt="" loading="lazy" width="1200" height="630"><div><h3>${s.name}</h3><p>${s.line}</p><b>Step inside</b></div></a>`).join("");
  $(".pick").innerHTML=MOODS.map((m,i)=>`<button data-mood="${i}" aria-pressed="${i===mood}">${m[0]}</button>`).join("");pours();
 }
 function pours(){$(".pours").innerHTML=MOODS[mood][1].map(by).map(s=>`<button class="mini" data-id="${s.id}">${bottle(s)}<span><h3>${s.name}</h3>${s.kind}. Tastes like ${s.notes}.${s.live?"":"<small>Website coming soon</small>"}</span></button>`).join("")}
-// say hello to all five
+// say hello to everybody
 function guests(){document.body.classList.toggle("party",met.size===Object.keys(R).length);
  $(".guests").innerHTML=Object.keys(R).map(k=>`<svg class="${met.has(k)?"known":"far"}" viewBox="0 -4 60 66" aria-hidden="true">${R[k].art}</svg>`).join("");
- $(".guestline").textContent=met.size===Object.keys(R).length?"You know everybody now. The goose is wearing a hat, and nobody asked her to.":met.size?`You've met ${met.size} of the five regulars.`:"Five regulars are sitting around the bar. Tap them to say hello."}
+ $(".guestline").textContent=met.size===Object.keys(R).length?"You know everybody now. The goose is wearing a hat, and nobody asked her to.":met.size?`You've met ${met.size} of the ${ALL} regulars.`:`${ALL} regulars are hanging around the bar, and most of them are cats. Tap them to say hello.`}
 let quiet;function say(t,b){const e=$(".say");e.innerHTML="";const h=document.createElement("b");h.textContent=b||"";e.append(h,t);e.classList.add("on");clearTimeout(quiet);quiet=setTimeout(()=>e.classList.remove("on"),4600)}
 const CHEERS=["Cheers, gorgeous.","That one's on the house.","Clink. To bad decisions.","Extra cherry, because you're cute.","Hydrate too, please."];let ch=0;
 const DEVIL=["Every bottle's a different world. Luci's pouring, so pick your poison.","Halo's off. The drinks just got stronger."];
@@ -78,7 +78,7 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("[data-id]"),m=e.target.closest("[data-mood]");
  if(b){let id=b.dataset.id;if(id==="surprise"){const L=S.filter(s=>s.live);id=L[Math.random()*L.length|0].id}
   if(location.hash==="#"+id)route();else location.hash=id}
- else if(e.target.closest("[data-pet]")){const p=e.target.closest("[data-pet]"),k=p.dataset.pet,had=met.size;met.add(k);store.set("met",[...met]);p.classList.remove("hop");void p.offsetWidth;p.classList.add("hop");guests();say(met.size===5&&had<5?"That's everybody! Somebody just put a party hat on the goose.":R[k].say,R[k].name+". ")}
+ else if(e.target.closest("[data-pet]")){const p=e.target.closest("[data-pet]"),k=p.dataset.pet,had=met.size;met.add(k);store.set("met",[...met]);p.classList.remove("hop");void p.offsetWidth;p.classList.add("hop");guests();say(met.size===ALL&&had<ALL?"That's everybody! Somebody just put a party hat on the goose.":R[k].say,R[k].name+". ")}
  else if(e.target.closest("[data-glass]"))say(CHEERS[ch++%CHEERS.length]);
  else if(e.target.closest(".neonbtn"))sign();
  else if(m){mood=+m.dataset.mood;document.querySelectorAll("[data-mood]").forEach((x,i)=>x.setAttribute("aria-pressed",i===mood));pours()}
