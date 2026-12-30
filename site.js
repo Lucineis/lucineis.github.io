@@ -1,0 +1,76 @@
+{
+const $=q=>document.querySelector(q),S=window.SERIES,by=id=>S.find(s=>s.id===id),HOME="https://crazy4oat.github.io/";
+// bottle outlines: [path, top of neck, middle of label, liquid level]
+const B={
+A:["M42 14h16v48c0 14 18 18 18 40v82q0 8-8 8H32q-8 0-8-8v-82c0-22 18-26 18-40z",14,140,78],
+B:["M42 44h16v24c20 6 33 24 33 54 0 38-14 70-26 70H35C23 192 9 160 9 122c0-30 13-48 33-54z",44,132,92],
+C:["M40 36h20v24h16q9 0 9 9v115q0 8-8 8H23q-8 0-8-8V69q0-9 9-9h16z",36,130,80],
+D:["M42 32h16v40l29 90q6 30-14 30H27q-20 0-14-30l29-90z",32,152,104],
+E:["M43 12h14v44q0 8 8 14 8 6 8 16v98q0 8-8 8H35q-8 0-8-8V86q0-10 8-16 8-6 8-14z",12,136,84],
+F:["M42 30h16v20c0 12 25 14 25 38 0 14-9 18-9 28s13 18 13 44q0 32-14 32H27q-14 0-14-32c0-26 13-34 13-44s-9-14-9-28c0-24 25-26 25-38z",30,154,82],
+G:["M42 38h16v20l26 20v82l-18 32H34l-18-32V78l26-20z",38,126,88],
+H:["M41 74h18v16c21 4 31 18 31 42 0 44-8 60-20 60H30c-12 0-20-16-20-60 0-24 10-38 31-42z",74,144,106]};
+// label pictures, drawn 24 by 24
+const I={
+bee:'<ellipse cx="12" cy="14" rx="7" ry="5"/><path d="M10 9.500v9M14 9.500v9" stroke="#fff3d6" stroke-width="1.700"/><path d="M10 9C6 2 2 6 9 9.500M14 9c4-7 8-3 1 .5" fill="none" stroke="currentColor" stroke-width="1.400"/>',
+candle:'<path d="M9 11h6v10H9zM12 2c3 4 2 7 0 7s-3-3 0-7z"/>',
+bolt:'<path d="M14 1L5 14h6l-2 9 10-13h-6z"/>',
+hat:'<path d="M7 4h10l-1 12h5v3H3v-3h5z"/>',
+key:'<path d="M12 2a5 5 0 0 1 1.500 9.800V22h-3v-2H8v-2h2.500v-6.200A5 5 0 0 1 12 2zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" fill-rule="evenodd"/>',
+heart:'<path d="M12 21C-2 12 5 2 12 8c7-6 14 4 0 13z"/>',
+tail:'<path d="M12 22c-4-6-3-9-1-13C7 9 3 7 2 2c5 0 8 2 10 5 2-3 5-5 10-5-1 5-5 7-9 7 2 4 3 7-1 13z"/>',
+crown:'<path d="M3 19L2 7l6 5 4-8 4 8 6-5-1 12z"/>',
+stars:'<path d="M4 17L10 9l5 5 5-9" fill="none" stroke="currentColor"/><circle cx="4" cy="17" r="2.400"/><circle cx="10" cy="9" r="2"/><circle cx="15" cy="14" r="2"/><circle cx="20" cy="5" r="2.800"/>',
+bell:'<path d="M12 2c5 1 6 5 6 9 0 3 1 5 3 7H3c2-2 3-4 3-7 0-4 1-8 6-9zM9.500 19.500h5a2.500 2.500 0 0 1-5 0z"/>',
+planet:'<circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.400" fill="none" stroke="currentColor" stroke-width="1.600" transform="rotate(-22 12 12)"/>',
+mask:'<path d="M1 8c4-3 8 0 11 0s7-3 11 0c0 7-3 10-6 10s-3-3-5-3-2 3-5 3S1 15 1 8zm5 2c0 3 4 3 5 1-1-2-3-2-5-1zm12 0c-2-1-4-1-5 1 1 2 5 2 5-1z" fill-rule="evenodd"/>',
+ghost:'<path d="M5 22V10a7 7 0 0 1 14 0v12l-3-3-2 3-2-3-2 3-2-3zM9 9v3h2V9zm4 0v3h2V9z" fill-rule="evenodd"/>',
+goblet:'<path d="M6 2h12c0 7-2 10-5 11v6h4v3H7v-3h4v-6C8 12 6 9 6 2z"/>',
+apple:'<path d="M12 8c6-4 10 0 9 6-1 5-5 9-9 7-4 2-8-2-9-7C2 8 6 4 12 8zM12 7c0-3 1-5 4-5 0 3-1 5-4 5z"/>',
+radio:'<path d="M3 9h18v12H3zM6 12v6h6v-6zm9 1v1.500h4V13zm0 3v1.500h4V16z" fill-rule="evenodd"/><path d="M7 9L17 2" stroke="currentColor" stroke-width="1.600"/>',
+chair:'<path d="M6 2h12v11h1v3h-1v6h-2.500v-6h-7v6H6v-6H5v-3h1zm2.500 2.500V13h7V4.500z" fill-rule="evenodd"/>',
+lamp:'<path d="M2 9c4 0 5 2 7 2h2c0-3 4-3 4 0 4 0 7-1 8-3 0 6-5 9-8 10l2 3H8l2-3c-5-1-4-7-8-7z"/>',
+shoe:'<path d="M12 2c7 0 10 6 9 12l-2 8h-5l2-9c1-4-1-6-4-6S7 9 8 13l2 9H5l-2-8C2 8 5 2 12 2z"/>',
+book:'<path d="M12 6C9 3 5 3 1 4v15c4-1 8-1 11 2 3-3 7-3 11-2V4c-4-1-8-1-11 2zm-1 2v9M13 8v9"/>',
+drop:'<path d="M12 1c5 8 7 10 7 14a7 7 0 0 1-14 0c0-4 2-6 7-14z"/>',
+paw:'<ellipse cx="12" cy="16.500" rx="6" ry="5"/><ellipse cx="4.500" cy="11" rx="2.300" ry="3"/><ellipse cx="9" cy="5.500" rx="2.400" ry="3.300"/><ellipse cx="15" cy="5.500" rx="2.400" ry="3.300"/><ellipse cx="19.500" cy="11" rx="2.300" ry="3"/>',
+grave:'<path d="M5 21V10a7 7 0 0 1 14 0v11h3v2H2v-2zm6-13v2H9v2h2v5h2v-5h2v-2h-2V8z" fill-rule="evenodd"/>',
+ask:'<path d="M7 8c0-8 11-7 11-1 0 5-5 5-5 9h-3c0-6 5-5 5-9 0-3-5-3-5 1zM10 18h3.500v4H10z"/>'};
+let n=0;
+const bottle=s=>{const[p,t,l,v]=B[s.b],k="b"+n++;return`<svg viewBox="0 0 100 194" aria-hidden="true"><defs><linearGradient id="${k}g" x1="0" x2="1"><stop stop-color="${s.d}"/><stop offset=".45" stop-color="${s.c}"/><stop offset="1" stop-color="${s.d}"/></linearGradient><clipPath id="${k}c"><path d="${p}"/></clipPath></defs>
+<path d="${p}" fill="#fff" fill-opacity=".13"/><g clip-path="url(#${k}c)"><path class="liq" d="M0 ${v}q25 -6 50 0t50 0V194H0z" fill="url(#${k}g)"/><path d="M0 178h100v16H0z" fill="#000" opacity=".22"/><path d="M22 ${v-12}h6V186h-6zM32 ${v-12}h2V186h-2z" fill="#fff" opacity=".38"/></g>
+<path d="${p}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.800"/>
+<path d="M39 ${t}h22v8H39z" fill="#c58f45"/><path d="M39 ${t}h9v8h-9z" fill="#ffe3a8"/><circle cx="50" cy="${t-7}" r="8" fill="${s.d}"/><path d="M50 ${t-15}a8 8 0 0 0-8 8h8z" fill="${s.c}"/>
+<rect x="28" y="${l-23}" width="44" height="46" rx="4" fill="#fff3d6"/><rect x="30.500" y="${l-20.5}" width="39" height="41" rx="2.500" fill="none" stroke="#b07a34"/><svg x="36" y="${l-14}" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" color="${s.lab||"#5a1540"}">${I[s.i]}</svg></svg>`};
+const Q={id:"surprise",name:"Surprise me",live:1,c:"#ff6b9d",d:"#7a1f6c",b:"G",i:"ask"};
+const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg`;
+// cocktail glasses fill up whatever's left of the last shelf (24 spots fit every screen size)
+const glass=`<li class="gl" aria-hidden="true" style="--c:#ff6b9d"><div class="btl"><svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg><span></span></div></li>`;
+const glasses=()=>glass.repeat((24-(S.length+1)%24)%24);
+let mood=0;
+function draw(){
+ $(".shelf").innerHTML=[...S].sort((a,b)=>b.live-a.live).concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${bottle(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}</span></button></li>`).join("")+glasses();
+ $(".cards").innerHTML=S.filter(s=>s.live).map(s=>`<a class="card" href="${url(s)}"><img src="${img(s)}" alt="" loading="lazy" width="1200" height="630"><div><h3>${s.name}</h3><p>${s.line}</p><b>Step inside</b></div></a>`).join("");
+ $(".pick").innerHTML=MOODS.map((m,i)=>`<button data-mood="${i}" aria-pressed="${i===mood}">${m[0]}</button>`).join("");pours();
+}
+function pours(){$(".pours").innerHTML=MOODS[mood][1].map(by).map(s=>`<button class="mini" data-id="${s.id}">${bottle(s)}<span><h3>${s.name}</h3>${s.kind}. Tastes like ${s.notes}.${s.live?"":"<small>Website coming soon</small>"}</span></button>`).join("")}
+const dlg=$("#pour"),cap=t=>t[0].toUpperCase()+t.slice(1);
+function pour(s){
+ dlg.style.setProperty("--c",s.c);
+ dlg.innerHTML=`${s.live?`<img class="pic" src="${img(s)}" alt="">`:`<div class="glow">${bottle(s)}</div>`}<div class="in"><div class="top"><div><h2 id="pn">${s.name}</h2><p class="kind">${s.kind}. ${s.men}.</p></div><button class="x" aria-label="Close">&times;</button></div><p>${s.line}</p><p><b>Tastes like:</b> ${s.notes}.</p><div class="meter">${["sweet","sad","mean"].map(k=>`<div><span>${cap(k)}</span><i style="--w:${s[k]*20}%" role="img" aria-label="${s[k]} out of 5"></i></div>`).join("")}</div>${s.live?`<a class="go" href="${url(s)}">Step inside</a>`:`<p class="go no">This one's still being mixed. Its website is coming soon.</p>`}</div>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+function route(){const s=by(location.hash.slice(1));s?pour(s):dlg.open&&dlg.close()}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-id]"),m=e.target.closest("[data-mood]");
+ if(b){let id=b.dataset.id;if(id==="surprise"){const L=S.filter(s=>s.live);id=L[Math.random()*L.length|0].id}
+  if(location.hash==="#"+id)route();else location.hash=id}
+ else if(m){mood=+m.dataset.mood;document.querySelectorAll("[data-mood]").forEach((x,i)=>x.setAttribute("aria-pressed",i===mood));pours()}
+ else if(e.target===dlg||e.target.closest(".x"))dlg.close();
+});
+dlg.addEventListener("close",()=>{if(by(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search)});
+addEventListener("hashchange",route);
+draw();route();
+// Look for new series websites, and light up their bottles when they're online.
+if(location.hostname.endsWith("github.io")||window.PROBE)Promise.all(S.filter(s=>!s.live).map(s=>fetch(`/${s.id}/`,{method:"HEAD"}).then(r=>{if(r.ok){s.live=1;s.pic=`/${s.id}/img/preview.jpg`;return 1}}).catch(()=>0))).then(r=>r.some(Boolean)&&(draw(),dlg.open&&route()));
+}
