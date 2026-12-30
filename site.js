@@ -44,6 +44,9 @@ const bottle=s=>{const[p,t,l,v]=B[s.b],k="b"+n++;return`<svg viewBox="0 0 100 19
 <path d="M39 ${t}h22v8H39z" fill="#c58f45"/><path d="M39 ${t}h9v8h-9z" fill="#ffe3a8"/><circle cx="50" cy="${t-7}" r="8" fill="${s.d}"/><path d="M50 ${t-15}a8 8 0 0 0-8 8h8z" fill="${s.c}"/>
 <rect x="28" y="${l-23}" width="44" height="46" rx="4" fill="#fff3d6"/><rect x="30.500" y="${l-20.5}" width="39" height="41" rx="2.500" fill="none" stroke="#b07a34"/><svg x="36" y="${l-14}" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" color="${s.lab||"#5a1540"}">${I[s.i]}</svg></svg>`};
 const Q={id:"surprise",name:"Surprise me",live:1,c:"#ff6b9d",d:"#7a1f6c",b:"G",i:"ask"};
+// Luci's painted bottles live in img/bottles. The drawn one above is the backup if a picture doesn't load.
+const art=s=>s.id==="surprise"?bottle(s):`<img class="bt" src="img/bottles/${s.id}.webp" alt="" width="100" height="194" data-b="${s.id}">`;
+document.addEventListener("error",e=>{const s=e.target.dataset&&by(e.target.dataset.b);if(s)e.target.outerHTML=bottle(s)},true);
 const HAVE=["unhappily-after"]; // pictures already in img/series
 const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg`;
 // cocktail glasses fill up whatever's left of the last shelf (24 spots fit every screen size)
@@ -57,11 +60,11 @@ const DAYS=["sunday","monday","tuesday","wednesday","thursday","friday","saturda
 const store={get(k){try{return JSON.parse(localStorage.getItem("vp-"+k))}catch{return null}},set(k,v){try{localStorage.setItem("vp-"+k,JSON.stringify(v))}catch{}}};
 const R=window.REGULARS,ALL=Object.keys(R).length,met=new Set((store.get("met")||[]).filter(k=>R[k])),pet=at=>Object.keys(R).filter(k=>R[k].at===at).map(k=>`<button class="pet ${R[k].cat?"kit":""} p-${k}" data-pet="${k}" aria-label="${R[k].name}"><svg viewBox="0 0 60 60" aria-hidden="true">${R[k].art}</svg></button>`).join("");
 function draw(){
- $(".shelf").innerHTML=S.concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${bottle(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}${s.id===store.get("usual")?"<em>Your usual</em>":""}${night&&s.id===night.special?`<em class="spec">Tonight's special</em>`:""}</span></button>${pet(s.id)}</li>`).join("")+glasses();guests();
+ $(".shelf").innerHTML=S.concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${art(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}${s.id===store.get("usual")?"<em>Your usual</em>":""}${night&&s.id===night.special?`<em class="spec">Tonight's special</em>`:""}</span></button>${pet(s.id)}</li>`).join("")+glasses();guests();
  $(".cards").innerHTML=S.filter(s=>s.live).map(s=>`<a class="card" href="${url(s)}"><img src="${img(s)}" alt="" loading="lazy" width="1200" height="630"><div><h3>${s.name}</h3><p>${s.line}</p><b>${s.sip||"Take a sip"}</b></div></a>`).join("");
  $(".pick").innerHTML=MOODS.map((m,i)=>`<button data-mood="${i}" aria-pressed="${i===mood}">${m[0]}</button>`).join("");pours();
 }
-function pours(){$(".pours").innerHTML=MOODS[mood][1].map(by).map(s=>`<button class="mini" data-id="${s.id}">${bottle(s)}<span><h3>${s.name}</h3>${s.kind}. Tastes like ${s.notes}.${s.live?"":"<small>Website coming soon</small>"}</span></button>`).join("")}
+function pours(){$(".pours").innerHTML=MOODS[mood][1].map(by).map(s=>`<button class="mini" data-id="${s.id}">${art(s)}<span><h3>${s.name}</h3>${s.kind}. Tastes like ${s.notes}.${s.live?"":"<small>Website coming soon</small>"}</span></button>`).join("")}
 // say hello to everybody
 function guests(){document.body.classList.toggle("party",met.size===Object.keys(R).length);
  $(".guests").innerHTML=Object.keys(R).map(k=>`<svg class="${met.has(k)?"known":"far"}" viewBox="0 -4 60 66" aria-hidden="true">${R[k].art}</svg>`).join("");
@@ -98,7 +101,7 @@ function pawprint(e){const p=document.createElement("span");p.className="pawprin
 const dlg=$("#pour"),cap=t=>t[0].toUpperCase()+t.slice(1);
 function pour(s){
  dlg.style.setProperty("--c",s.c);
- dlg.innerHTML=`${s.live?`<img class="pic" src="${img(s)}" alt="">`:`<div class="glow">${bottle(s)}</div>`}<div class="in"><div class="top"><div><h2 id="pn">${s.name}</h2><p class="kind">${s.kind}. ${s.men}.</p></div><button class="x" aria-label="Close">&times;</button></div><p>${s.line}</p><p><b>Tastes like:</b> ${s.notes}.</p><div class="meter">${["sweet","sad","mean"].map(k=>`<div><span>${cap(k)}</span><i style="--w:${s[k]*20}%" role="img" aria-label="${s[k]} out of 5"></i></div>`).join("")}</div>${s.live?`<a class="go" href="${url(s)}">${s.sip||"Take a sip"}</a>`:`<p class="go no">This one's still being mixed. Its website is coming soon.</p>`}</div>`;
+ dlg.innerHTML=`${s.live?`<img class="pic" src="${img(s)}" alt="">`:`<div class="glow">${art(s)}</div>`}<div class="in"><div class="top"><div><h2 id="pn">${s.name}</h2><p class="kind">${s.kind}. ${s.men}.</p></div><button class="x" aria-label="Close">&times;</button></div><p>${s.line}</p><p><b>Tastes like:</b> ${s.notes}.</p><div class="meter">${["sweet","sad","mean"].map(k=>`<div><span>${cap(k)}</span><i style="--w:${s[k]*20}%" role="img" aria-label="${s[k]} out of 5"></i></div>`).join("")}</div>${s.live?`<a class="go" href="${url(s)}">${s.sip||"Take a sip"}</a>`:`<p class="go no">This one's still being mixed. Its website is coming soon.</p>`}</div>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
 function route(){const s=by(location.hash.slice(1));s?pour(s):dlg.open&&dlg.close()}

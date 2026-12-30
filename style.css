@@ -22,8 +22,8 @@ section{padding-block:clamp(48px,8vw,92px)}.lede{margin:12px 0 28px;max-width:56
 @media(min-width:600px){:root{--cols:4}}@media(min-width:840px){:root{--cols:6}}@media(min-width:1120px){:root{--cols:8}}
 .shelf li{display:flex;background:radial-gradient(80% 60% at 50% 74%,color-mix(in srgb,var(--c) 34%,transparent),transparent 72%)}
 .btl{flex:1;display:flex;flex-direction:column;padding-top:16px;touch-action:manipulation}
-.btl svg,.mini svg{display:block;width:min(74%,108px);margin:0 auto -1px;overflow:visible;transition:transform .25s}
-.btl:hover svg{transform:translateY(-6px) rotate(-2deg)}.btl:active svg{transform:translateY(-10px)}
+.btl svg,.mini svg,.bt{display:block;width:min(88%,124px);margin:0 auto -1px;overflow:visible;transition:transform .25s}
+.btl:hover svg,.btl:hover .bt{transform:translateY(-6px) rotate(-2deg)}.btl:active svg,.btl:active .bt{transform:translateY(-10px)}
 .btl span{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:9px 5px 10px;font-size:14px;line-height:1.2;font-weight:600;text-align:center;background:linear-gradient(#e2b066 0 3px,#6d2f1e 3px,#421612);text-wrap:balance;box-shadow:0 8px 10px -4px #0009}
 .btl em{font-style:normal;font-weight:500;font-size:13px;color:var(--gold)}
 .off svg .liq{opacity:.62}
@@ -44,14 +44,14 @@ section{padding-block:clamp(48px,8vw,92px)}.lede{margin:12px 0 28px;max-width:56
 .pick [aria-pressed=true]{background:var(--gold);color:#4a1034}
 .pours{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .mini{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;text-align:start;background:#3a0d28;border-radius:14px;padding:14px;width:100%}
-.mini svg{width:78px;margin:0}.mini h3{font-size:22px;color:var(--gold);margin-bottom:4px}.mini small{display:block;font-size:14px;color:#ffb8d0;margin-top:4px}
+.mini svg,.mini .bt{width:80px;margin:0}.mini h3{font-size:22px;color:var(--gold);margin-bottom:4px}.mini small{display:block;font-size:14px;color:#ffb8d0;margin-top:4px}
 footer{padding:44px 0 60px;background:var(--deep)}footer p+p{margin-top:10px}footer p{max-width:62ch}
 
 /* the pour */
 dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:0;border-radius:18px;background:#3a0d28;color:var(--cream);box-shadow:0 0 0 3px var(--brass),0 30px 80px #000c}
 dialog::backdrop{background:#14040fe0}
 .top{display:grid;grid-template-columns:1fr 46px;gap:10px;align-items:start}.x{width:46px;height:46px;border-radius:50%;background:#1d0719;color:var(--gold);font-size:24px;line-height:1}
-.glow{height:236px;display:grid;place-items:end center;background:radial-gradient(70% 90% at 50% 75%,color-mix(in srgb,var(--c) 55%,transparent),transparent),var(--deep);border-bottom:6px solid var(--brass)}.glow svg{width:111px;height:216px}
+.glow{height:236px;display:grid;place-items:end center;background:radial-gradient(70% 90% at 50% 75%,color-mix(in srgb,var(--c) 55%,transparent),transparent),var(--deep);border-bottom:6px solid var(--brass)}.glow svg,.glow .bt{width:111px;height:216px}
 .in{padding:20px 20px 24px;display:grid;gap:14px}.in h2{font-size:34px}.kind{color:#ffb8d0;font-weight:600;margin-top:5px}
 .meter{display:grid;gap:7px}.meter div{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:10px}
 .meter i{display:block;height:12px;border-radius:9px;background:linear-gradient(90deg,var(--cherry),var(--gold)) 0/var(--w) 100% no-repeat #1d0719}
@@ -66,7 +66,7 @@ dialog::backdrop{background:#14040fe0}
 .bar{transition:background-color .5s}.devil .bar{background-color:#4a0a16}
 .shelf li{position:relative;container-type:inline-size}
 .pet{position:absolute;z-index:2;width:48px;height:48px;touch-action:manipulation}.pet svg{display:block;width:100%;height:100%;overflow:visible;filter:none}
-.shelf .pet{top:calc(17px + 1.94*min(74cqw,108px));margin-top:-46px;right:1px}
+.shelf .pet{top:calc(17px + 1.94*min(88cqw,124px));margin-top:-46px;right:1px}
 .shelf .p-goose{right:auto;left:0}.shelf .p-goat{width:52px;height:52px;margin-top:-50px}
 .shelf .p-bee{top:14px;margin:0;right:6px;width:44px;height:44px}
 .p-moth{top:-4px;right:-30px;width:44px;height:44px}.hat{display:none}.party .hat{display:inline}
@@ -123,3 +123,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bor
 @keyframes fly{0%{transform:translate(105vw,10px)}50%{transform:translate(40vw,34px)}100%{transform:translate(-110px,0)}}.cupid{left:0;top:6px;animation:fly 20s linear infinite}
 @keyframes flap{50%{transform:rotate(-16deg)}}.cupid .wing{animation:flap .5s infinite;transform-origin:44px 40px}}
 .served svg{display:block;width:96px;height:146px}html{overflow-x:clip}
+
+/* the painted bottles */
+.bt{height:auto;aspect-ratio:100/194;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 5px 5px #14040f99)}
+.off .bt{opacity:.82}
+@media(prefers-reduced-motion:no-preference){@keyframes gleam{35%{filter:drop-shadow(0 0 13px var(--c)) brightness(1.28);transform:translateY(-5px) rotate(-1.500deg)}65%{filter:drop-shadow(0 0 13px var(--c)) brightness(1.2);transform:translateY(-3px) rotate(1.500deg)}}.fizz .bt{animation:gleam 2.2s ease-in-out}}
