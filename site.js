@@ -35,6 +35,7 @@ book:'<path d="M12 6C9 3 5 3 1 4v15c4-1 8-1 11 2 3-3 7-3 11-2V4c-4-1-8-1-11 2zm-
 drop:'<path d="M12 1c5 8 7 10 7 14a7 7 0 0 1-14 0c0-4 2-6 7-14z"/>',
 paw:'<ellipse cx="12" cy="16.500" rx="6" ry="5"/><ellipse cx="4.500" cy="11" rx="2.300" ry="3"/><ellipse cx="9" cy="5.500" rx="2.400" ry="3.300"/><ellipse cx="15" cy="5.500" rx="2.400" ry="3.300"/><ellipse cx="19.500" cy="11" rx="2.300" ry="3"/>',
 grave:'<path d="M5 21V10a7 7 0 0 1 14 0v11h3v2H2v-2zm6-13v2H9v2h2v5h2v-5h2v-2h-2V8z" fill-rule="evenodd"/>',
+window:'<path d="M12 1c6 4 8 8 8 13v8H4v-8c0-5 2-9 8-13zM11 6c-3 3-4 5-4 7h4zm2 0v7h4c0-2-1-4-4-7zM7 15v4h4v-4zm6 0v4h4v-4z" fill-rule="evenodd"/>',
 ask:'<path d="M7 8c0-8 11-7 11-1 0 5-5 5-5 9h-3c0-6 5-5 5-9 0-3-5-3-5 1zM10 18h3.500v4H10z"/>'};
 let n=0;
 const bottle=s=>{const[p,t,l,v]=B[s.b],k="b"+n++;return`<svg viewBox="0 0 100 194" aria-hidden="true"><defs><linearGradient id="${k}g" x1="0" x2="1"><stop stop-color="${s.d}"/><stop offset=".45" stop-color="${s.c}"/><stop offset="1" stop-color="${s.d}"/></linearGradient><clipPath id="${k}c"><path d="${p}"/></clipPath></defs>
@@ -43,6 +44,7 @@ const bottle=s=>{const[p,t,l,v]=B[s.b],k="b"+n++;return`<svg viewBox="0 0 100 19
 <path d="M39 ${t}h22v8H39z" fill="#c58f45"/><path d="M39 ${t}h9v8h-9z" fill="#ffe3a8"/><circle cx="50" cy="${t-7}" r="8" fill="${s.d}"/><path d="M50 ${t-15}a8 8 0 0 0-8 8h8z" fill="${s.c}"/>
 <rect x="28" y="${l-23}" width="44" height="46" rx="4" fill="#fff3d6"/><rect x="30.500" y="${l-20.5}" width="39" height="41" rx="2.500" fill="none" stroke="#b07a34"/><svg x="36" y="${l-14}" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" color="${s.lab||"#5a1540"}">${I[s.i]}</svg></svg>`};
 const Q={id:"surprise",name:"Surprise me",live:1,c:"#ff6b9d",d:"#7a1f6c",b:"G",i:"ask"};
+const HAVE=["the-dearly-departed","born-under-no-star","luci-warhammer"]; // pictures already in img/series
 const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg`;
 // cocktail glasses fill up whatever's left of the last shelf (24 spots fit every screen size)
 const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass aria-label="A pink cocktail"><svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg><span></span></button></li>`;
@@ -121,7 +123,7 @@ draw();route();
 // every few seconds, one bottle fizzes
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(document.hidden||dlg.open)return;const L=document.querySelectorAll(".btl[data-id]"),b=L[Math.random()*L.length|0];b.classList.add("fizz");setTimeout(()=>b.classList.remove("fizz"),2600)},2400);
 // Look for new series websites, and light up their bottles when they're online.
-if(location.hostname.endsWith("github.io")||window.PROBE)Promise.all(S.filter(s=>!s.live).map(s=>fetch(`/${s.id}/`,{method:"HEAD"}).then(r=>{if(r.ok){s.live=1;s.pic=`/${s.id}/img/preview.jpg`;return 1}}).catch(()=>0))).then(r=>r.some(Boolean)&&(draw(),dlg.open&&route()));
+if(location.hostname.endsWith("github.io")||window.PROBE)Promise.all(S.filter(s=>!s.live).map(s=>fetch(`/${s.id}/`,{method:"HEAD"}).then(r=>{if(r.ok){s.live=1;if(!HAVE.includes(s.id))s.pic=`/${s.id}/img/preview.jpg`;return 1}}).catch(()=>0))).then(r=>r.some(Boolean)&&(draw(),dlg.open&&route()));
 }
 // if one of the files got lost on the way, ask for it once more before opening
 Promise.all([["SERIES","series.js"],["REGULARS","regulars.js"],["NIGHTS","nights.js"]].filter(f=>!window[f[0]]).map(f=>new Promise(done=>{const s=document.createElement("script");s.src=f[1]+"?again="+Date.now();s.onload=s.onerror=done;document.head.append(s)}))).then(()=>window.SERIES&&window.REGULARS&&window.NIGHTS&&openBar());
