@@ -1,6 +1,6 @@
 // EVERY SERIES ON THE SHELF, in order.
 // live: 1 means its website is up. If it's 0, the page checks for the website by itself
-// and lights the bottle up as soon as crazy4oat.github.io/<id>/ exists.
+// and lights the bottle up as soon as this address/<id>/ exists.
 // sweet, sad and mean go from 1 to 5.
 window.SERIES = [
  {id:"blood-and-honey",name:"Blood and Honey",live:1,kind:"Roman gladiators",men:"Sixteen men",c:"#edb03a",d:"#9c2a1f",b:"H",i:"bee",line:"Pompeii, the last summer before the mountain. One failing gladiator school, forty hives of bees, and all of it's yours.",notes:"warm honey, hot sand, a little blood",sweet:3,sad:3,mean:3},

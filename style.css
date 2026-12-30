@@ -14,7 +14,7 @@ section{padding-block:clamp(48px,8vw,92px)}.lede{margin:12px 0 28px;max-width:56
 /* the bar */
 .bar{padding:0 0 44px;background:radial-gradient(90% 520px at 50% 0,#8a2359 0,#5a1540 38%,transparent),var(--plum)}
 .sign{text-align:center;padding:26px 16px 18px}
-.sign svg{width:92px;height:92px;display:block;margin:0 auto 4px;overflow:visible}
+.neonbtn svg{width:92px;height:92px;display:block;margin:0 auto 4px;overflow:visible}
 .neon{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .sign h1{font-size:clamp(40px,10.5vw,84px);color:#fff0d2;text-shadow:0 0 22px #ff6b9d88,0 2px 0 #7a1f4c}
 .sign p{margin:10px auto 0;max-width:36ch;font-size:18px}
@@ -59,3 +59,27 @@ dialog::backdrop{background:#14040fe0}
 .go.no{background:none;border:2px dashed var(--brass);color:var(--gold);padding:8px 18px;text-align:center;font-size:16px;font-weight:600}
 @media(prefers-reduced-motion:no-preference){@keyframes hum{0%,91%,95%,100%{opacity:1}93%{opacity:.45}}.halo{animation:hum 7s infinite}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* the regulars and other small things */
+.neonbox{position:relative;width:112px;margin:auto}.neonbtn{display:block;width:100%}.hour{display:block;margin-top:6px;font-size:15px;color:#ffc4d8}
+.halo,.horns{transition:opacity .4s,transform .5s,stroke .3s}.devil .halo{opacity:.12;transform:translate(26px,22px) rotate(48deg);transform-origin:50px 12px;animation:none}.devil .horns{stroke:#ff3d4f;transform:scale(1.18);transform-origin:50px 36px}
+.bar{transition:background-color .5s}.devil .bar{background-color:#4a0a16}
+.shelf li{position:relative;container-type:inline-size}
+.pet{position:absolute;z-index:2;width:48px;height:48px;touch-action:manipulation}.pet svg{display:block;width:100%;height:100%;overflow:visible;filter:none}
+.shelf .pet{top:calc(17px + 1.94*min(74cqw,108px));margin-top:-46px;right:1px}
+.shelf .p-goose{right:auto;left:0}.shelf .p-goat{width:52px;height:52px;margin-top:-50px}
+.shelf .p-bee{top:14px;margin:0;right:6px;width:44px;height:44px}
+.p-moth{top:-4px;right:-30px;width:44px;height:44px}.hat{display:none}.party .hat{display:inline}
+.hello{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:26px;text-align:center}
+.guests{display:flex;gap:10px}.guests svg{width:38px;height:42px;overflow:visible}.guests .far{filter:brightness(0) invert(1);opacity:.28}
+.say{position:fixed;z-index:9;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:max-content;max-width:min(440px,calc(100vw - 28px));padding:13px 20px;border-radius:18px;background:#fff3d6;color:#4a1034;box-shadow:0 0 0 3px var(--brass),0 12px 30px #000a;transform:translate(-50%,160%);visibility:hidden;transition:transform .3s,visibility .3s}
+.say.on{transform:translate(-50%,0);visibility:visible}.say b{color:#a3185a}
+.fz{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{0%{transform:none;opacity:0}15%{opacity:.85}100%{transform:translateY(-96px);opacity:0}}
+.fizz .fz,.btl:hover .fz{opacity:1}.fizz .fz circle,.btl:hover .fz circle{animation:rise 1.3s infinite}.fz circle:nth-child(2){animation-delay:.35s!important}.fz circle:nth-child(3){animation-delay:.7s!important}.fz circle:nth-child(4){animation-delay:1s!important}
+@keyframes hop{30%{transform:translateY(-16px) rotate(-8deg)}60%{transform:none}78%{transform:translateY(-6px) rotate(5deg)}}.hop{animation:hop .6s}
+@keyframes buzz{25%{transform:translate(-9px,5px)}50%{transform:translate(-3px,-6px)}75%{transform:translate(6px,3px)}}.p-bee svg,.p-moth svg{animation:buzz 3.6s infinite ease-in-out}.p-moth svg{animation-duration:5s}
+@keyframes chew{50%{transform:translateX(3px)}}.p-goat .chew{animation:chew .7s infinite}
+@keyframes waddle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}.p-goose svg{animation:waddle 1.6s infinite;transform-origin:50% 100%}
+@keyframes snooze{50%{transform:scaleY(.95)}}.p-cat svg{animation:snooze 3.4s infinite ease-in-out;transform-origin:50% 100%}}

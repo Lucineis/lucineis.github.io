@@ -1,5 +1,5 @@
 {
-const $=q=>document.querySelector(q),S=window.SERIES,by=id=>S.find(s=>s.id===id),HOME="https://crazy4oat.github.io/";
+const $=q=>document.querySelector(q),S=window.SERIES,by=id=>S.find(s=>s.id===id),HOME="/";
 // bottle outlines: [path, top of neck, middle of label, liquid level]
 const B={
 A:["M42 14h16v48c0 14 18 18 18 40v82q0 8-8 8H32q-8 0-8-8v-82c0-22 18-26 18-40z",14,140,78],
@@ -38,22 +38,34 @@ grave:'<path d="M5 21V10a7 7 0 0 1 14 0v11h3v2H2v-2zm6-13v2H9v2h2v5h2v-5h2v-2h-2
 ask:'<path d="M7 8c0-8 11-7 11-1 0 5-5 5-5 9h-3c0-6 5-5 5-9 0-3-5-3-5 1zM10 18h3.500v4H10z"/>'};
 let n=0;
 const bottle=s=>{const[p,t,l,v]=B[s.b],k="b"+n++;return`<svg viewBox="0 0 100 194" aria-hidden="true"><defs><linearGradient id="${k}g" x1="0" x2="1"><stop stop-color="${s.d}"/><stop offset=".45" stop-color="${s.c}"/><stop offset="1" stop-color="${s.d}"/></linearGradient><clipPath id="${k}c"><path d="${p}"/></clipPath></defs>
-<path d="${p}" fill="#fff" fill-opacity=".13"/><g clip-path="url(#${k}c)"><path class="liq" d="M0 ${v}q25 -6 50 0t50 0V194H0z" fill="url(#${k}g)"/><path d="M0 178h100v16H0z" fill="#000" opacity=".22"/><path d="M22 ${v-12}h6V186h-6zM32 ${v-12}h2V186h-2z" fill="#fff" opacity=".38"/></g>
+<path d="${p}" fill="#fff" fill-opacity=".13"/><g clip-path="url(#${k}c)"><path class="liq" d="M0 ${v}q25 -6 50 0t50 0V194H0z" fill="url(#${k}g)"/><path d="M0 178h100v16H0z" fill="#000" opacity=".22"/><g class="fz" fill="#fff"><circle cx="44" cy="186" r="3"/><circle cx="57" cy="190" r="2.200"/><circle cx="62" cy="184" r="3.400"/><circle cx="38" cy="190" r="1.800"/></g><path d="M22 ${v-12}h6V186h-6zM32 ${v-12}h2V186h-2z" fill="#fff" opacity=".38"/></g>
 <path d="${p}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.800"/>
 <path d="M39 ${t}h22v8H39z" fill="#c58f45"/><path d="M39 ${t}h9v8h-9z" fill="#ffe3a8"/><circle cx="50" cy="${t-7}" r="8" fill="${s.d}"/><path d="M50 ${t-15}a8 8 0 0 0-8 8h8z" fill="${s.c}"/>
 <rect x="28" y="${l-23}" width="44" height="46" rx="4" fill="#fff3d6"/><rect x="30.500" y="${l-20.5}" width="39" height="41" rx="2.500" fill="none" stroke="#b07a34"/><svg x="36" y="${l-14}" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" color="${s.lab||"#5a1540"}">${I[s.i]}</svg></svg>`};
 const Q={id:"surprise",name:"Surprise me",live:1,c:"#ff6b9d",d:"#7a1f6c",b:"G",i:"ask"};
 const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg`;
 // cocktail glasses fill up whatever's left of the last shelf (24 spots fit every screen size)
-const glass=`<li class="gl" aria-hidden="true" style="--c:#ff6b9d"><div class="btl"><svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg><span></span></div></li>`;
-const glasses=()=>glass.repeat((24-(S.length+1)%24)%24);
+const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass aria-label="A pink cocktail"><svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg><span></span></button></li>`;
+const glasses=()=>{const n=(24-(S.length+1)%24)%24;return n?glass.repeat(n-1)+glass.replace("</li>",pet("glass")+"</li>"):""};
 let mood=0;
+const store={get(k){try{return JSON.parse(localStorage.getItem("vp-"+k))}catch{return null}},set(k,v){try{localStorage.setItem("vp-"+k,JSON.stringify(v))}catch{}}};
+const R=window.REGULARS,met=new Set((store.get("met")||[]).filter(k=>R[k])),pet=at=>Object.keys(R).filter(k=>R[k].at===at).map(k=>`<button class="pet p-${k}" data-pet="${k}" aria-label="${R[k].name}"><svg viewBox="0 0 60 60" aria-hidden="true">${R[k].art}</svg></button>`).join("");
 function draw(){
- $(".shelf").innerHTML=[...S].sort((a,b)=>b.live-a.live).concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${bottle(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}</span></button></li>`).join("")+glasses();
+ $(".shelf").innerHTML=[...S].sort((a,b)=>b.live-a.live).concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${bottle(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}${s.id===store.get("usual")?"<em>Your usual</em>":""}</span></button>${pet(s.id)}</li>`).join("")+glasses();guests();
  $(".cards").innerHTML=S.filter(s=>s.live).map(s=>`<a class="card" href="${url(s)}"><img src="${img(s)}" alt="" loading="lazy" width="1200" height="630"><div><h3>${s.name}</h3><p>${s.line}</p><b>Step inside</b></div></a>`).join("");
  $(".pick").innerHTML=MOODS.map((m,i)=>`<button data-mood="${i}" aria-pressed="${i===mood}">${m[0]}</button>`).join("");pours();
 }
 function pours(){$(".pours").innerHTML=MOODS[mood][1].map(by).map(s=>`<button class="mini" data-id="${s.id}">${bottle(s)}<span><h3>${s.name}</h3>${s.kind}. Tastes like ${s.notes}.${s.live?"":"<small>Website coming soon</small>"}</span></button>`).join("")}
+// say hello to all five
+function guests(){document.body.classList.toggle("party",met.size===Object.keys(R).length);
+ $(".guests").innerHTML=Object.keys(R).map(k=>`<svg class="${met.has(k)?"known":"far"}" viewBox="0 -4 60 66" aria-hidden="true">${R[k].art}</svg>`).join("");
+ $(".guestline").textContent=met.size===Object.keys(R).length?"You know everybody now. The goose is wearing a hat, and nobody asked her to.":met.size?`You've met ${met.size} of the five regulars.`:"Five regulars are sitting around the bar. Tap them to say hello."}
+let quiet;function say(t,b){const e=$(".say");e.innerHTML="";const h=document.createElement("b");h.textContent=b||"";e.append(h,t);e.classList.add("on");clearTimeout(quiet);quiet=setTimeout(()=>e.classList.remove("on"),4600)}
+const CHEERS=["Cheers, gorgeous.","That one's on the house.","Clink. To bad decisions.","Extra cherry, because you're cute.","Hydrate too, please."];let ch=0;
+const DEVIL=["Every bottle's a different world. Luci's pouring, so pick your poison.","Halo's off. The drinks just got stronger."];
+function sign(){const d=document.body.classList.toggle("devil");$(".sign").querySelector("button").setAttribute("aria-pressed",d);$(".sign p").textContent=DEVIL[+d]}
+$(".petsign").innerHTML=pet("sign");
+{const h=new Date().getHours();$(".hour").textContent=h<5?"It's very late. One more?":h<11?"It's a bit early for this. I won't tell.":h<17?"It's five o'clock somewhere.":h<22?"You're right on time. I saved you a stool.":"Last call's never. Stay."}
 const dlg=$("#pour"),cap=t=>t[0].toUpperCase()+t.slice(1);
 function pour(s){
  dlg.style.setProperty("--c",s.c);
@@ -62,15 +74,21 @@ function pour(s){
 }
 function route(){const s=by(location.hash.slice(1));s?pour(s):dlg.open&&dlg.close()}
 document.addEventListener("click",e=>{
+ const door=e.target.closest(".card,.go[href]");if(door)store.set("usual",door.getAttribute("href").slice(HOME.length,-1));
  const b=e.target.closest("[data-id]"),m=e.target.closest("[data-mood]");
  if(b){let id=b.dataset.id;if(id==="surprise"){const L=S.filter(s=>s.live);id=L[Math.random()*L.length|0].id}
   if(location.hash==="#"+id)route();else location.hash=id}
+ else if(e.target.closest("[data-pet]")){const p=e.target.closest("[data-pet]"),k=p.dataset.pet,had=met.size;met.add(k);store.set("met",[...met]);p.classList.remove("hop");void p.offsetWidth;p.classList.add("hop");guests();say(met.size===5&&had<5?"That's everybody! Somebody just put a party hat on the goose.":R[k].say,R[k].name+". ")}
+ else if(e.target.closest("[data-glass]"))say(CHEERS[ch++%CHEERS.length]);
+ else if(e.target.closest(".neonbtn"))sign();
  else if(m){mood=+m.dataset.mood;document.querySelectorAll("[data-mood]").forEach((x,i)=>x.setAttribute("aria-pressed",i===mood));pours()}
  else if(e.target===dlg||e.target.closest(".x"))dlg.close();
 });
 dlg.addEventListener("close",()=>{if(by(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search)});
 addEventListener("hashchange",route);
 draw();route();
+// every few seconds, one bottle fizzes
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(document.hidden||dlg.open)return;const L=document.querySelectorAll(".btl[data-id]"),b=L[Math.random()*L.length|0];b.classList.add("fizz");setTimeout(()=>b.classList.remove("fizz"),2600)},2400);
 // Look for new series websites, and light up their bottles when they're online.
 if(location.hostname.endsWith("github.io")||window.PROBE)Promise.all(S.filter(s=>!s.live).map(s=>fetch(`/${s.id}/`,{method:"HEAD"}).then(r=>{if(r.ok){s.live=1;s.pic=`/${s.id}/img/preview.jpg`;return 1}}).catch(()=>0))).then(r=>r.some(Boolean)&&(draw(),dlg.open&&route()));
 }
