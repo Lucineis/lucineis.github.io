@@ -138,3 +138,19 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bor
 .lucilogo{width:min(100%,340px);height:auto;filter:drop-shadow(0 4px 10px #14040fb0)}
 .note .go{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 22px}.note .go svg{flex:none;width:24px;height:24px;fill:currentColor}
 @media(max-width:420px){.note .go{font-size:16px;padding:8px 14px;line-height:1.2}}
+
+/* the painted bar behind the sign */
+.sign{position:relative;isolation:isolate}
+.room{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000);transition:filter .5s}
+.room img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.room i{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ff8ac84d,#ff6bb000 66%);mix-blend-mode:screen}
+.room i:nth-of-type(1){left:-13%;top:24%}.room i:nth-of-type(2){right:0;top:-22%}
+.devil .room{filter:hue-rotate(28deg) saturate(1.35) brightness(.86)}
+.sign h1{text-shadow:0 0 22px #ff6b9d99,0 2px 0 #7a1f4c,0 0 40px #2a0620}.sign p,.hour{text-shadow:0 0 6px #2a0620,0 0 14px #2a0620,0 1px 2px #2a0620}
+@media(prefers-reduced-motion:no-preference){@keyframes lampglow{50%{opacity:.35}}.room i{animation:lampglow 5s infinite ease-in-out}.room i:nth-of-type(2){animation-duration:7s}}
+@media(min-width:760px){.sign{min-height:min(57vw,84svh);padding-bottom:7vw}.sign h1{font-size:min(6vw,104px)}.sign p{max-width:min(36ch,44vw)}.board{margin-top:14px}}
+@media(max-width:759px){
+ .sign{padding-bottom:56vw}
+ .room{top:auto;height:92vw;-webkit-mask:linear-gradient(#0000,#000 34%,#000 90%,#0000);mask:linear-gradient(#0000,#000 34%,#000 90%,#0000)}
+ .room img{height:auto;object-fit:fill}.room i:nth-of-type(2){top:0}
+}
