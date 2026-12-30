@@ -44,7 +44,7 @@ const bottle=s=>{const[p,t,l,v]=B[s.b],k="b"+n++;return`<svg viewBox="0 0 100 19
 <path d="M39 ${t}h22v8H39z" fill="#c58f45"/><path d="M39 ${t}h9v8h-9z" fill="#ffe3a8"/><circle cx="50" cy="${t-7}" r="8" fill="${s.d}"/><path d="M50 ${t-15}a8 8 0 0 0-8 8h8z" fill="${s.c}"/>
 <rect x="28" y="${l-23}" width="44" height="46" rx="4" fill="#fff3d6"/><rect x="30.500" y="${l-20.5}" width="39" height="41" rx="2.500" fill="none" stroke="#b07a34"/><svg x="36" y="${l-14}" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" color="${s.lab||"#5a1540"}">${I[s.i]}</svg></svg>`};
 const Q={id:"surprise",name:"Surprise me",live:1,c:"#ff6b9d",d:"#7a1f6c",b:"G",i:"ask"};
-const HAVE=["the-dearly-departed","born-under-no-star","luci-warhammer"]; // pictures already in img/series
+const HAVE=["unhappily-after"]; // pictures already in img/series
 const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg`;
 // cocktail glasses fill up whatever's left of the last shelf (24 spots fit every screen size)
 const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass aria-label="A pink cocktail"><svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg><span></span></button></li>`;
