@@ -59,13 +59,29 @@ function pours(){$(".pours").innerHTML=MOODS[mood][1].map(by).map(s=>`<button cl
 // say hello to everybody
 function guests(){document.body.classList.toggle("party",met.size===Object.keys(R).length);
  $(".guests").innerHTML=Object.keys(R).map(k=>`<svg class="${met.has(k)?"known":"far"}" viewBox="0 -4 60 66" aria-hidden="true">${R[k].art}</svg>`).join("");
- $(".guestline").textContent=met.size===Object.keys(R).length?"You know everybody now. The goose is wearing a hat, and nobody asked her to.":met.size?`You've met ${met.size} of the ${ALL} regulars.`:`${ALL} regulars are hanging around the bar, and most of them are cats. Tap them to say hello.`}
+ $(".guestline").textContent=met.size===Object.keys(R).length?"You know everybody now. They're all wearing hats, and only the goose is happy about it.":met.size?`You've met ${met.size} of the ${ALL} regulars.`:`${ALL} regulars are hanging around the bar, and most of them are cats. Tap them to say hello.`}
 let quiet;function say(t,b){const e=$(".say");e.innerHTML="";const h=document.createElement("b");h.textContent=b||"";e.append(h,t);e.classList.add("on");clearTimeout(quiet);quiet=setTimeout(()=>e.classList.remove("on"),4600)}
 const CHEERS=["Cheers, gorgeous.","That one's on the house.","Clink. To bad decisions.","Extra cherry, because you're cute.","Hydrate too, please."];let ch=0;
 const DEVIL=["Every bottle's a different world. Luci's pouring, so pick your poison.","Halo's off. The drinks just got stronger."];
 function sign(){const d=document.body.classList.toggle("devil");$(".sign").querySelector("button").setAttribute("aria-pressed",d);$(".sign p").textContent=DEVIL[+d]}
-$(".petsign").innerHTML=pet("sign");
-{const h=new Date().getHours();$(".hour").textContent=h<5?"It's very late. One more?":h<11?"It's a bit early for this. I won't tell.":h<17?"It's five o'clock somewhere.":h<22?"You're right on time. I saved you a stool.":"Last call's never. Stay."}
+$(".petsign").innerHTML=pet("sign");$(".stroll").innerHTML=pet("walk");
+{const h=new Date().getHours();$(".hour").textContent=h<5?"It's very late. One more?":h<11?"It's a bit early for this. I won't tell.":h<17?"It's five o'clock somewhere.":h<22?"You're right on time. I saved you a stool.":"Last call's never. Stay.";
+ // New Year's: hats, confetti and champagne on December 31st and January 1st
+ const d=new Date(),md=(d.getMonth()+1)*100+d.getDate();if(md===1231||md===101){document.body.classList.add("nye");$(".hour").textContent=md===101?"Happy New Year, gorgeous. Champagne's on me.":"It's New Year's Eve. Somebody gorgeous owes you a kiss at midnight.";
+ $(".confetti").innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*37+5)%100}%;background:${["#ffd88f","#ff6b9d","#4fe0cf","#fff3d6","#c06ad0"][i%5]};animation-duration:${6+i%5}s;animation-delay:-${(i*1.7)%9}s"></i>`).join("")}}
+// mix a drink: find the series closest to the three sliders
+const TASTE=["sweet","sad","mean"];
+function shake(){const want=TASTE.map(k=>+$("#mix-"+k).value),far=s=>TASTE.reduce((n,k,i)=>n+(s[k]-want[i])**2,0),best=Math.min(...S.map(far)),L=S.filter(s=>far(s)===best),s=L[Math.random()*L.length|0],sh=$(".shaker"),out=$(".served");
+ sh.classList.remove("go2");void sh.offsetWidth;sh.classList.add("go2");out.style.setProperty("--c",s.c);
+ out.innerHTML=`<svg viewBox="8 66 84 128" aria-hidden="true"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="${s.c}"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg><div><h3></h3><p></p><button class="go" data-id="${s.id}">Try it</button></div>`;
+ out.querySelector("h3").textContent=s.name;out.querySelector("p").textContent=`${s.kind}. Tastes like ${s.notes}.`}
+// one fortune a day under the coaster, and more if you keep flipping
+const FORTUNE=["Somebody mean is about to be very nice to you. Only you.","Don't sign anything tonight. Especially if he's handsome.","He noticed. He's pretending he didn't.","A goose will be involved.","You'll say you're only staying for one chapter. You won't.","The one you skipped is thinking about you.","Beware of tall men holding candles. Or don't.","He's older than he looks, and sorrier than he sounds.","Your next favorite is one you haven't met yet.","If he tells you to run, he's giving you a head start.","Somebody in this bar would burn down a kingdom for you. It's not the cat.","You're somebody's bad idea tonight. Congratulations.","Eat something first. He'll ask.","He keeps the letter. He always keeps the letter.","Tonight's lucky number is however many cats you can see.","The villain's right about one thing. It's you."];
+let fo=0;{const d=new Date();fo=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%FORTUNE.length}
+function flip(){const c=$(".coaster"),on=c.classList.toggle("over");if(on){c.querySelector(".back").textContent=FORTUNE[fo%FORTUNE.length];fo++}c.setAttribute("aria-pressed",on)}
+// little paw prints wherever you tap
+const PAW='<svg viewBox="0 0 24 24" fill="currentColor">'+I.paw+'</svg>';
+function pawprint(e){const p=document.createElement("span");p.className="pawprint";p.style.left=e.pageX+"px";p.style.top=e.pageY+"px";p.style.setProperty("--r",(Math.random()*50-25)+"deg");p.innerHTML=PAW;document.body.append(p);setTimeout(()=>p.remove(),1700)}
 const dlg=$("#pour"),cap=t=>t[0].toUpperCase()+t.slice(1);
 function pour(s){
  dlg.style.setProperty("--c",s.c);
@@ -78,11 +94,14 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("[data-id]"),m=e.target.closest("[data-mood]");
  if(b){let id=b.dataset.id;if(id==="surprise"){const L=S.filter(s=>s.live);id=L[Math.random()*L.length|0].id}
   if(location.hash==="#"+id)route();else location.hash=id}
- else if(e.target.closest("[data-pet]")){const p=e.target.closest("[data-pet]"),k=p.dataset.pet,had=met.size;met.add(k);store.set("met",[...met]);p.classList.remove("hop");void p.offsetWidth;p.classList.add("hop");guests();say(met.size===ALL&&had<ALL?"That's everybody! Somebody just put a party hat on the goose.":R[k].say,R[k].name+". ")}
+ else if(e.target.closest("[data-pet]")){const p=e.target.closest("[data-pet]"),k=p.dataset.pet,had=met.size;met.add(k);store.set("met",[...met]);p.classList.remove("hop");void p.offsetWidth;p.classList.add("hop");guests();say(met.size===ALL&&had<ALL?"That's everybody! Hats for the whole bar, and the goose picked first.":R[k].say,R[k].name+". ")}
  else if(e.target.closest("[data-glass]"))say(CHEERS[ch++%CHEERS.length]);
  else if(e.target.closest(".neonbtn"))sign();
+ else if(e.target.closest("#shake"))shake();
+ else if(e.target.closest(".coaster"))flip();
  else if(m){mood=+m.dataset.mood;document.querySelectorAll("[data-mood]").forEach((x,i)=>x.setAttribute("aria-pressed",i===mood));pours()}
  else if(e.target===dlg||e.target.closest(".x"))dlg.close();
+ else if(!e.target.closest("a,button,input,dialog,label"))pawprint(e);
 });
 dlg.addEventListener("close",()=>{if(by(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search)});
 addEventListener("hashchange",route);
