@@ -48,10 +48,14 @@ const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg`;
 const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass aria-label="A pink cocktail"><svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg><span></span></button></li>`;
 const glasses=()=>{const n=(24-(S.length+1)%24)%24;return n?glass.repeat(n-1)+glass.replace("</li>",pet("glass")+"</li>"):""};
 let mood=0;
+// WHAT NIGHT IS IT? You can peek at any night by adding ?day=friday, ?day=valentines or ?day=newyear to the address.
+const DAYS=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"],peek=(new URLSearchParams(location.search).get("day")||"").toLowerCase(),now=new Date(),md=(now.getMonth()+1)*100+now.getDate(),
+ nye=peek==="newyear"||!peek&&(md===1231||md===101),vday=peek==="valentines"||!peek&&md>=210&&md<=214,wd=DAYS.includes(peek)?DAYS.indexOf(peek):now.getDay(),
+ night=nye||vday||peek==="plain"?null:window.NIGHTS[wd];
 const store={get(k){try{return JSON.parse(localStorage.getItem("vp-"+k))}catch{return null}},set(k,v){try{localStorage.setItem("vp-"+k,JSON.stringify(v))}catch{}}};
 const R=window.REGULARS,ALL=Object.keys(R).length,met=new Set((store.get("met")||[]).filter(k=>R[k])),pet=at=>Object.keys(R).filter(k=>R[k].at===at).map(k=>`<button class="pet ${R[k].cat?"kit":""} p-${k}" data-pet="${k}" aria-label="${R[k].name}"><svg viewBox="0 0 60 60" aria-hidden="true">${R[k].art}</svg></button>`).join("");
 function draw(){
- $(".shelf").innerHTML=S.concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${bottle(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}${s.id===store.get("usual")?"<em>Your usual</em>":""}</span></button>${pet(s.id)}</li>`).join("")+glasses();guests();
+ $(".shelf").innerHTML=S.concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${bottle(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}${s.id===store.get("usual")?"<em>Your usual</em>":""}${night&&s.id===night.special?`<em class="spec">Tonight's special</em>`:""}</span></button>${pet(s.id)}</li>`).join("")+glasses();guests();
  $(".cards").innerHTML=S.filter(s=>s.live).map(s=>`<a class="card" href="${url(s)}"><img src="${img(s)}" alt="" loading="lazy" width="1200" height="630"><div><h3>${s.name}</h3><p>${s.line}</p><b>Step inside</b></div></a>`).join("");
  $(".pick").innerHTML=MOODS.map((m,i)=>`<button data-mood="${i}" aria-pressed="${i===mood}">${m[0]}</button>`).join("");pours();
 }
@@ -66,14 +70,21 @@ const DEVIL=["Every bottle's a different world. Luci's pouring, so pick your poi
 function sign(){const d=document.body.classList.toggle("devil");$(".sign").querySelector("button").setAttribute("aria-pressed",d);$(".sign p").textContent=DEVIL[+d]}
 $(".petsign").innerHTML=pet("sign");$(".stroll").innerHTML=pet("walk");
 {const h=new Date().getHours();$(".hour").textContent=h<5?"It's very late. One more?":h<11?"It's a bit early for this. I won't tell.":h<17?"It's five o'clock somewhere.":h<22?"You're right on time. I saved you a stool.":"Last call's never. Stay.";
- // New Year's: hats, confetti and champagne on December 31st and January 1st
- const d=new Date(),md=(d.getMonth()+1)*100+d.getDate();if(md===1231||md===101){document.body.classList.add("nye");$(".hour").textContent=md===101?"Happy New Year, gorgeous. Champagne's on me.":"It's New Year's Eve. Somebody gorgeous owes you a kiss at midnight.";
- $(".confetti").innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*37+5)%100}%;background:${["#ffd88f","#ff6b9d","#4fe0cf","#fff3d6","#c06ad0"][i%5]};animation-duration:${6+i%5}s;animation-delay:-${(i*1.7)%9}s"></i>`).join("")}}
+}
+{const b=document.body,fall=(n,f)=>$(".confetti").innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${(i*37+5)%100}%;animation-duration:${6+i%5}s;animation-delay:-${(i*1.7)%9}s${f(i)[0]}">${f(i)[1]||""}</i>`).join(""),
+ board=(h,p,btn)=>{const e=$(".board");e.innerHTML="<b></b><span></span>";e.querySelector("b").textContent=h;e.querySelector("span").textContent=p;if(btn){const x=document.createElement("button");x.dataset.id=btn.id;x.textContent=`Tonight's special: ${btn.name}`;e.append(x)}e.hidden=false};
+ if(nye){b.classList.add("nye","fest");board(md===101&&!peek?"Happy New Year":"New Year's Eve",md===101&&!peek?"Champagne's on me, gorgeous.":"Somebody gorgeous owes you a kiss at midnight.");fall(22,i=>[";background:"+["#ffd88f","#ff6b9d","#4fe0cf","#fff3d6","#c06ad0"][i%5]])}
+ else if(vday){b.classList.add("vday","fest");board(md===214||peek?"Happy Valentine's Day":"Valentine's week","The cupid cat's been let out. Nobody's safe.");
+  fall(18,i=>["",`<svg viewBox="0 0 24 24" fill="${["#ff4f7b","#ffb0c8","#ffd88f"][i%3]}">${I.heart}</svg>`]);
+  $(".sky").innerHTML=`<button class="cupid" aria-label="The cupid cat"><svg viewBox="-8 -10 80 74" aria-hidden="true"><path class="wing" d="M42 38c8-20 26-22 28-14 1 5-3 7-6 7 3 3 1 7-3 7 1 4-4 6-9 4z" fill="#fff"/>${CAT("#fff7fa","#ffc9da","#ff4f7b",'<path d="M4 34c-9 6-9 20 0 26M4 34v26" fill="none" stroke="#ffd05e" stroke-width="2.600" stroke-linecap="round"/><path d="M-6 47h28" stroke="#ffd05e" stroke-width="2.200"/><path d="M-8 47c0-5 5-4 5 0 0-4 5-5 5 0 0 3-5 6-5 6s-5-3-5-6z" fill="#ff4f7b" transform="translate(-1 -1)"/>')}<ellipse cx="30" cy="2" rx="12" ry="3.400" fill="none" stroke="#ffd05e" stroke-width="2.400"/></svg></button>`}
+ else if(night){b.classList.add("d"+wd);board(night.name,night.line,by(night.special));if(wd===4)fall(20,i=>[`;--z:${8+i%4*5}px`])}}
+let lo=0;
 // mix a drink: find the series closest to the three sliders
-const TASTE=["sweet","sad","mean"];
-function shake(){const want=TASTE.map(k=>+$("#mix-"+k).value),far=s=>TASTE.reduce((n,k,i)=>n+(s[k]-want[i])**2,0),best=Math.min(...S.map(far)),L=S.filter(s=>far(s)===best),s=L[Math.random()*L.length|0],sh=$(".shaker"),out=$(".served");
- sh.classList.remove("go2");void sh.offsetWidth;sh.classList.add("go2");out.style.setProperty("--c",s.c);
- out.innerHTML=`<svg viewBox="8 66 84 128" aria-hidden="true"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="${s.c}"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg><div><h3></h3><p></p><button class="go" data-id="${s.id}">Try it</button></div>`;
+let poured="";const TASTE=["sweet","sad","mean"];
+function shake(){const want=TASTE.map(k=>+$("#mix-"+k).value),far=s=>TASTE.reduce((n,k,i)=>n+(s[k]-want[i])**2,0),near=S.filter(s=>s.id!==poured).sort((a,b)=>far(a)-far(b)),L=near.filter(s=>far(s)<=far(near[0])+1).slice(0,4),s=L[Math.random()*L.length|0],sh=$(".shaker"),out=$(".served");
+ poured=s.id;
+ if(sh.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const j=[0,-24,24,-24,24,-16,16,0].map((d,i)=>({transform:`translateY(${i%2?-8:3}px) rotate(${d}deg)`}));sh.animate(j,{duration:850});out.animate([{opacity:0,transform:"translateY(14px)"},{opacity:0,transform:"translateY(14px)",offset:.55},{opacity:1,transform:"none"}],{duration:1150})}out.style.setProperty("--c",s.c);
+ out.innerHTML=`<svg viewBox="8 66 84 128" width="96" height="146" aria-hidden="true"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="${s.c}"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg><div><h3></h3><p></p><button class="go" data-id="${s.id}">Try it</button></div>`;
  out.querySelector("h3").textContent=s.name;out.querySelector("p").textContent=`${s.kind}. Tastes like ${s.notes}.`}
 // one fortune a day under the coaster, and more if you keep flipping
 const FORTUNE=["Somebody mean is about to be very nice to you. Only you.","Don't sign anything tonight. Especially if he's handsome.","He noticed. He's pretending he didn't.","A goose will be involved.","You'll say you're only staying for one chapter. You won't.","The one you skipped is thinking about you.","Beware of tall men holding candles. Or don't.","He's older than he looks, and sorrier than he sounds.","Your next favorite is one you haven't met yet.","If he tells you to run, he's giving you a head start.","Somebody in this bar would burn down a kingdom for you. It's not the cat.","You're somebody's bad idea tonight. Congratulations.","Eat something first. He'll ask.","He keeps the letter. He always keeps the letter.","Tonight's lucky number is however many cats you can see.","The villain's right about one thing. It's you."];
@@ -94,10 +105,11 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("[data-id]"),m=e.target.closest("[data-mood]");
  if(b){let id=b.dataset.id;if(id==="surprise"){const L=S.filter(s=>s.live);id=L[Math.random()*L.length|0].id}
   if(location.hash==="#"+id)route();else location.hash=id}
- else if(e.target.closest("[data-pet]")){const p=e.target.closest("[data-pet]"),k=p.dataset.pet,had=met.size;met.add(k);store.set("met",[...met]);p.classList.remove("hop");void p.offsetWidth;p.classList.add("hop");guests();say(met.size===ALL&&had<ALL?"That's everybody! Hats for the whole bar, and the goose picked first.":R[k].say,R[k].name+". ")}
+ else if(e.target.closest("[data-pet]")){const p=e.target.closest("[data-pet]"),k=p.dataset.pet,had=met.size;met.add(k);store.set("met",[...met]);p.classList.remove("hop");void p.offsetWidth;p.classList.add("hop");guests();say(met.size===ALL&&had<ALL?"That's everybody! Hats for the whole bar, and the goose picked first.":wd===2&&night?window.GOSSIP[k]:R[k].say,R[k].name+". ")}
  else if(e.target.closest("[data-glass]"))say(CHEERS[ch++%CHEERS.length]);
  else if(e.target.closest(".neonbtn"))sign();
  else if(e.target.closest("#shake"))shake();
+ else if(e.target.closest(".cupid"))say(window.LOVE[lo++%window.LOVE.length],"The cupid cat. ");
  else if(e.target.closest(".coaster"))flip();
  else if(m){mood=+m.dataset.mood;document.querySelectorAll("[data-mood]").forEach((x,i)=>x.setAttribute("aria-pressed",i===mood));pours()}
  else if(e.target===dlg||e.target.closest(".x"))dlg.close();
@@ -112,4 +124,4 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(do
 if(location.hostname.endsWith("github.io")||window.PROBE)Promise.all(S.filter(s=>!s.live).map(s=>fetch(`/${s.id}/`,{method:"HEAD"}).then(r=>{if(r.ok){s.live=1;s.pic=`/${s.id}/img/preview.jpg`;return 1}}).catch(()=>0))).then(r=>r.some(Boolean)&&(draw(),dlg.open&&route()));
 }
 // if one of the files got lost on the way, ask for it once more before opening
-Promise.all([["SERIES","series.js"],["REGULARS","regulars.js"]].filter(f=>!window[f[0]]).map(f=>new Promise(done=>{const s=document.createElement("script");s.src=f[1]+"?again="+Date.now();s.onload=s.onerror=done;document.head.append(s)}))).then(()=>window.SERIES&&window.REGULARS&&openBar());
+Promise.all([["SERIES","series.js"],["REGULARS","regulars.js"],["NIGHTS","nights.js"]].filter(f=>!window[f[0]]).map(f=>new Promise(done=>{const s=document.createElement("script");s.src=f[1]+"?again="+Date.now();s.onload=s.onerror=done;document.head.append(s)}))).then(()=>window.SERIES&&window.REGULARS&&window.NIGHTS&&openBar());

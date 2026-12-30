@@ -22,3 +22,17 @@ window.REGULARS = {
 {const HAT=(x,y,z=.6)=>`<g class="hat" transform="translate(${x} ${y}) scale(${z})"><path d="M17 16L31-6l11 19c-8 5-17 6-25 3z" fill="#ff6b9d"/><path d="M22 8l16-1-3-6-9 1z" fill="#ffd88f"/><circle cx="31" cy="-6" r="4" fill="#ffd88f"/></g>`,
  at={cat:[-1.700,25],spacecat:[12.300,-8],manager:[29,6]};
  for(const k in REGULARS)if(REGULARS[k].cat)REGULARS[k].art+=HAT(...(at[k]||[12.300,4]))}
+// what the cats wear on different nights
+{const HEART="M30 4C16-6 23-17 30-10c7-7 14 4 0 14z",
+ W={w0:(f,l)=>`<g fill="${f}"><circle cx="22" cy="24" r="5.200"/><circle cx="38" cy="24" r="5.200"/></g><path d="M18 24c2 3 6 3 8 0M34 24c2 3 6 3 8 0" fill="none" stroke="${l}" stroke-width="2" stroke-linecap="round"/><path d="M44 6h6l-6 7h6M52-6h8l-8 9h8" fill="none" stroke="#ffd88f" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>`,
+ w1:()=>'<path d="M15 14l11 5M45 14l-11 5" stroke="#ff3d4f" stroke-width="3.400" stroke-linecap="round"/>',
+ w2:()=>'<path d="M38-14h22c3 0 4 2 4 4v8c0 3-2 4-4 4H48l-7 6 1-6h-4c-3 0-4-2-4-4v-8c0-3 2-4 4-4z" fill="#fff3d6"/><g fill="#a3185a"><circle cx="42" cy="-6" r="2"/><circle cx="49" cy="-6" r="2"/><circle cx="56" cy="-6" r="2"/></g>',
+ w3:()=>'<path d="M19 9l9-20c3-5 9-6 14-3-4 1-5 3-4 6l5 17z" fill="#8b4fd0"/><path d="M20 6l22-1 2 5H18z" fill="#ffd88f"/><ellipse cx="30" cy="10" rx="20" ry="3.600" fill="#8b4fd0"/>',
+ w5:()=>'<path d="M20-10h20l-1 19H21z" fill="#fff3e6"/><path d="M20.600 1h18.800l-.4 6H21z" fill="#e0356f"/><ellipse cx="30" cy="9.500" rx="17" ry="3.200" fill="#fff3e6"/>',
+ w6:()=>'<path d="M12 20c5-5 13-4 18 0 5-4 13-5 18 0 2 9-5 13-10 11-3-1-5-4-8-4s-5 3-8 4c-5 2-12-2-10-11zm6 4c0 4 8 4 8 0s-8-4-8 0zm16 0c0 4 8 4 8 0s-8-4-8 0z" fill="#ffd05e" fill-rule="evenodd"/><path d="M47 19c6-3 8-9 7-15-4 3-8 8-9 14z" fill="#ff6b9d"/>',
+ wv:()=>`<path d="${HEART}" fill="#ff4f7b"/>`},
+ FUR={cheshire:"#b56be0",devilcat:"#4a1a20",mercat:"#fff3e6",starcat:"#38438f",spacecat:"#a9b0be",ghostcat:"#eafff6",vampcat:"#241a2a",thief:"#1f1822",manager:"#d9cbe2"},
+ LIGHT=["devilcat","starcat","vampcat","thief"],
+ FACE={cat:"translate(-1.600 27) scale(.62)",manager:"translate(34.500 13) scale(.5)"};
+ for(const k in REGULARS){const r=REGULARS[k];if(!r.cat)continue;
+  r.art+=Object.keys(W).filter(w=>!(k==="cat"&&(w==="w0"||w==="w1"))).map(w=>`<g class="wk ${w}" transform="${FACE[k]||""}${k==="spacecat"&&/w3|w5|wv/.test(w)?"translate(0 -11)":""}">${W[w](FUR[k],LIGHT.includes(k)?"#ffd88f":"#160a14")}</g>`).join("")}}
