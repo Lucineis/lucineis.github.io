@@ -105,7 +105,7 @@ function pour(s){
  dlg.innerHTML=`${s.live?`<img class="pic" src="${img(s)}" alt="">`:`<div class="glow">${art(s)}</div>`}<div class="in"><div class="top"><div><h2 id="pn">${s.name}</h2><p class="kind">${s.kind}. ${s.men}.</p></div><button class="x" aria-label="Close">&times;</button></div><p>${s.line}</p><p><b>Tastes like:</b> ${s.notes}.</p><div class="meter">${["sweet","sad","mean"].map(k=>`<div><span>${cap(k)}</span><i style="--w:${s[k]*20}%" role="img" aria-label="${s[k]} out of 5"></i></div>`).join("")}</div>${s.live?`<a class="go" href="${url(s)}">${s.sip||"Take a sip"}</a>`:`<p class="go no">This one's still being mixed. Its website is coming soon.</p>`}</div>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
-function route(){const s=by(location.hash.slice(1));s?pour(s):dlg.open&&dlg.close()}
+function route(){if(location.hash==="#surprise"){const L=S.filter(s=>s.live);history.replaceState(null,"","#"+L[Math.random()*L.length|0].id)}const s=by(location.hash.slice(1));s?pour(s):dlg.open&&dlg.close()}
 document.addEventListener("click",e=>{
  const door=e.target.closest(".card,.go[href]");if(door)store.set("usual",door.getAttribute("href").slice(HOME.length,-1));
  const b=e.target.closest("[data-id]"),m=e.target.closest("[data-mood]");
