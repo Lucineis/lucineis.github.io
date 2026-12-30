@@ -45,12 +45,13 @@ const bottle=s=>{const[p,t,l,v]=B[s.b],k="b"+n++;return`<svg viewBox="0 0 100 19
 <rect x="28" y="${l-23}" width="44" height="46" rx="4" fill="#fff3d6"/><rect x="30.500" y="${l-20.5}" width="39" height="41" rx="2.500" fill="none" stroke="#b07a34"/><svg x="36" y="${l-14}" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" color="${s.lab||"#5a1540"}">${I[s.i]}</svg></svg>`};
 const Q={id:"surprise",name:"Surprise me",live:1,c:"#ff6b9d",d:"#7a1f6c",b:"G",i:"ask"};
 // Luci's painted bottles live in img/bottles. The drawn one above is the backup if a picture doesn't load.
-const art=s=>s.id==="surprise"?bottle(s):`<img class="bt" src="img/bottles/${s.id}.webp" alt="" width="100" height="194" data-b="${s.id}">`;
-document.addEventListener("error",e=>{const s=e.target.dataset&&by(e.target.dataset.b);if(s)e.target.outerHTML=bottle(s)},true);
+const art=s=>`<img class="bt${s.id==="surprise"?" wide":""}" src="img/bottles/${s.id}.webp" alt="" width="100" height="194" data-b="${s.id}">`;
+document.addEventListener("error",e=>{const k=e.target.dataset&&e.target.dataset.b,s=k==="surprise"?Q:by(k);if(k==="cocktail")e.target.outerHTML=drawn;else if(s)e.target.outerHTML=bottle(s)},true);
 const HAVE=["unhappily-after"]; // pictures already in img/series
 const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg`;
 // cocktail glasses fill up whatever's left of the last shelf (24 spots fit every screen size)
-const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass aria-label="A pink cocktail"><svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg><span></span></button></li>`;
+const drawn=`<svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg>`;
+const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass aria-label="A pink cocktail"><img class="bt wide" src="img/bottles/cocktail.webp" alt="" width="100" height="194" data-b="cocktail"><span></span></button></li>`;
 const glasses=()=>{const n=(24-(S.length+1)%24)%24;return n?glass.repeat(n-1)+glass.replace("</li>",pet("glass")+"</li>"):""};
 let mood=0;
 // WHAT NIGHT IS IT? You can peek at any night by adding ?day=friday, ?day=valentines or ?day=newyear to the address.

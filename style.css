@@ -128,3 +128,5 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bor
 .bt{height:auto;aspect-ratio:100/194;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 5px 5px #14040f99)}
 .off .bt{opacity:.82}
 @media(prefers-reduced-motion:no-preference){@keyframes gleam{35%{filter:drop-shadow(0 0 13px var(--c)) brightness(1.28);transform:translateY(-5px) rotate(-1.500deg)}65%{filter:drop-shadow(0 0 13px var(--c)) brightness(1.2);transform:translateY(-3px) rotate(1.500deg)}}.fizz .bt{animation:gleam 2.2s ease-in-out}}
+.bt.wide{width:100%;height:calc(1.94*min(88cqw,124px));aspect-ratio:auto}
+.shelf .gl .pet{left:-16px}
