@@ -30,6 +30,7 @@ apple:'<path d="M12 8c6-4 10 0 9 6-1 5-5 9-9 7-4 2-8-2-9-7C2 8 6 4 12 8zM12 7c0-
 radio:'<path d="M3 9h18v12H3zM6 12v6h6v-6zm9 1v1.500h4V13zm0 3v1.500h4V16z" fill-rule="evenodd"/><path d="M7 9L17 2" stroke="currentColor" stroke-width="1.600"/>',
 chair:'<path d="M6 2h12v11h1v3h-1v6h-2.500v-6h-7v6H6v-6H5v-3h1zm2.500 2.500V13h7V4.500z" fill-rule="evenodd"/>',
 lamp:'<path d="M2 9c4 0 5 2 7 2h2c0-3 4-3 4 0 4 0 7-1 8-3 0 6-5 9-8 10l2 3H8l2-3c-5-1-4-7-8-7z"/>',
+spider:'<g fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"><path d="M10 10Q5 3 3 8L2 12M10 12Q4 9 2 15v3M10 14Q6 14 5 18l1 4M14 10Q19 3 21 8l1 4M14 12Q20 9 22 15v3M14 14Q18 14 19 18l-1 4"/></g><ellipse cx="12" cy="15.500" rx="4" ry="5"/><circle cx="12" cy="8.500" r="3"/>',
 trap:'<path d="M12 22C3 20 1 9 5 3c4 5 6 11 7 19zM12 22c9-2 11-13 7-19-4 5-6 11-7 19z"/><path d="M6 3l5 2M8 7l5 1M9.500 11l4 .5M18 3l-5 2M16 7l-5 1M14.500 11l-4 .5" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/>',
 shoe:'<path d="M12 2c7 0 10 6 9 12l-2 8h-5l2-9c1-4-1-6-4-6S7 9 8 13l2 9H5l-2-8C2 8 5 2 12 2z"/>',
 book:'<path d="M12 6C9 3 5 3 1 4v15c4-1 8-1 11 2 3-3 7-3 11-2V4c-4-1-8-1-11 2zm-1 2v9M13 8v9"/>',
@@ -53,7 +54,9 @@ const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg?v=2`;
 // cocktail glasses fill up whatever's left of the last shelf (24 spots fit every screen size)
 const drawn=`<svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg>`;
 const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass aria-label="A pink cocktail"><img class="bt wide" src="img/bottles/cocktail.webp" alt="" width="100" height="194" data-b="cocktail"><span></span></button></li>`;
-const glasses=()=>{const n=(24-(S.length+1)%24)%24;return n?glass.repeat(n-1)+glass.replace("</li>",pet("glass")+"</li>"):""};
+const glasses=()=>{const n=(24-(S.length+1)%24)%24;return glass.replace("</li>",pet("glass")+"</li>")+glass.repeat((n||24)-1)};
+// only keep enough glasses to finish the last shelf, however wide the screen is
+const trim=()=>{const L=$(".shelf"),c=getComputedStyle(L).gridTemplateColumns.split(" ").length,k=c-(S.length+1)%c;L.querySelectorAll(".gl").forEach((g,i)=>g.style.display=i<k?"":"none")};addEventListener("resize",trim);
 let mood=0;
 // the shots tray: one-off men, plus a dealer who hands you anybody in the bar
 const T=window.SHOTS||[],one=id=>T.find(s=>s.id===id),dealt=()=>window.QUOTES||[];
@@ -76,7 +79,7 @@ const DAYS=["sunday","monday","tuesday","wednesday","thursday","friday","saturda
 const store={get(k){try{return JSON.parse(localStorage.getItem("vp-"+k))}catch{return null}},set(k,v){try{localStorage.setItem("vp-"+k,JSON.stringify(v))}catch{}}};
 const R=window.REGULARS,ALL=Object.keys(R).length,met=new Set((store.get("met")||[]).filter(k=>R[k])),pet=at=>Object.keys(R).filter(k=>R[k].at===at).map(k=>`<button class="pet ${R[k].cat?"kit":""} p-${k}" data-pet="${k}" aria-label="${R[k].name}"><svg viewBox="0 0 60 60" aria-hidden="true">${R[k].art}</svg></button>`).join("");
 function draw(){
- $(".shelf").innerHTML=S.concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${art(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}${s.id===store.get("usual")?"<em>Your usual</em>":""}${night&&s.id===night.special?`<em class="spec">Tonight's special</em>`:""}</span></button>${pet(s.id)}</li>`).join("")+glasses();$(".tray").innerHTML=tray();guests();
+ $(".shelf").innerHTML=S.concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${art(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}${s.id===store.get("usual")?"<em>Your usual</em>":""}${night&&s.id===night.special?`<em class="spec">Tonight's special</em>`:""}</span></button>${pet(s.id)}</li>`).join("")+glasses();trim();$(".tray").innerHTML=tray();guests();
  $(".cards").innerHTML=S.filter(s=>s.live).map(s=>`<a class="card" href="${url(s)}"><img src="${img(s)}" alt="" loading="lazy" width="1200" height="630"><div><h3>${s.name}</h3><p>${s.line}</p><b>${s.sip||"Take a sip"}</b></div></a>`).join("");
  $(".pick").innerHTML=MOODS.map((m,i)=>`<button data-mood="${i}" aria-pressed="${i===mood}">${m[0]}</button>`).join("");pours();
 }

@@ -27,7 +27,8 @@ window.SERIES = [
  {id:"four-last-things",name:"Four Last Things",sip:"Take your last sip",live:0,kind:"Horsemen of the Apocalypse",men:"Four horsemen",c:"#d9d2c0",d:"#4a4438",b:"A",i:"shoe",line:"War, Famine, Pestilence and Death need your permission to end the world. They're living with you until you decide.",notes:"ash, iron, four sets of muddy boots",sweet:3,sad:2,mean:4,own:["Doom",5]},
  {id:"present-company-excluded",name:"Present Company Excluded",sip:"You drink first",live:0,kind:"Serial killers",men:"Eight code names",c:"#e8e4da",d:"#7c1420",b:"G",i:"chair",line:"They meet once a month in a basement and only use code names. Nobody else understands them. Then you turn up.",notes:"bleach, hemlock, good manners",sweet:1,sad:3,mean:5,own:["Manners",5]},
  {id:"wish-you-were-here",name:"Wish You Were Here",sip:"Come aboard",live:0,kind:"Space horror",men:"Eleven men",c:"#ff8fa8",d:"#5a1030",b:"E",i:"planet",line:"The fanciest spaceship ever built vanished for seventy years. She's back, dinner's still hot, and there's one plate too many.",notes:"champagne, candle wax, something's teeth",sweet:3,sad:4,mean:3,own:["Teeth",5]},
- {id:"dont-feed-the-flowers",name:"Don't Feed the Flowers",sip:"Don't drink the milk",live:1,kind:"Carnivorous plants, and the men who work for them",men:"Seventeen men",c:"#6fd06a",d:"#8a1c34",b:"F",i:"trap",line:"A glass hotel in a swamp. The rooms are free, the staff's charming, and the guests are the menu.",notes:"nectar, swamp water, warm milk",sweet:4,sad:2,mean:3,own:["Hungry",6]}
+ {id:"dont-feed-the-flowers",name:"Don't Feed the Flowers",sip:"Don't drink the milk",live:1,kind:"Carnivorous plants, and the men who work for them",men:"Seventeen men",c:"#6fd06a",d:"#8a1c34",b:"F",i:"trap",line:"A glass hotel in a swamp. The rooms are free, the staff's charming, and the guests are the menu.",notes:"nectar, swamp water, warm milk",sweet:4,sad:2,mean:3,own:["Hungry",6]},
+ {id:"soft-season",name:"Soft Season",sip:"Sip it off a leaf",live:1,kind:"Giant bugs and spiders",men:"Thirty-eight men, 29 bots",c:"#b99cff",d:"#3a1a78",b:"D",i:"spider",line:"Everybody on this planet has armor. Once a year, it comes off. Mind the webs. Mind the eggs.",notes:"honey, spider silk, a very ripe peach",sweet:5,sad:4,mean:2,own:["Legs",8]}
 ];
 // SHOTS: the one-offs that aren't in a series. Paste a bot's link in "link" and his button shows up.
 // To add one: the glass goes in img/shots/<id>.webp, and his picture (if there is one) in img/shots/<id>-man.jpg with man:1 here.
@@ -40,7 +41,7 @@ window.MOODS = [
  ["Be mean to me",["hollow-crowns","last-tithe","present-company-excluded"]],
  ["Make me laugh",["the-pretty-damned","lords-of-marrowby","the-dearly-departed"]],
  ["Make me cry",["last-tithe","the-penitents","last-transmission"]],
- ["Give me a monster",["what-the-tide-keeps","aldermoor","the-pretty-damned"]],
+ ["Give me a monster",["soft-season","what-the-tide-keeps","aldermoor"]],
  ["Scare me a little",["wish-you-were-here","twisted-wonderland","present-company-excluded"]],
  ["Something that bites",["dont-feed-the-flowers","the-long-table","what-the-tide-keeps"]],
  ["Somebody rich",["lords-of-marrowby","blood-and-honey","the-silk-thrones"]]
