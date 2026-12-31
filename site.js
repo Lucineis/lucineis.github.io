@@ -48,7 +48,7 @@ const Q={id:"surprise",name:"Surprise me",live:1,c:"#ff6b9d",d:"#7a1f6c",b:"G",i
 const art=s=>`<img class="bt${s.id==="surprise"?" wide":""}" src="img/bottles/${s.id}.webp" alt="" width="100" height="194" data-b="${s.id}">`;
 document.addEventListener("error",e=>{const k=e.target.dataset&&e.target.dataset.b,s=k==="surprise"?Q:by(k);if(k==="cocktail")e.target.outerHTML=drawn;else if(s)e.target.outerHTML=bottle(s)},true);
 const HAVE=["unhappily-after"]; // pictures already in img/series
-const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg`;
+const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg?v=2`;
 // cocktail glasses fill up whatever's left of the last shelf (24 spots fit every screen size)
 const drawn=`<svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg>`;
 const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass aria-label="A pink cocktail"><img class="bt wide" src="img/bottles/cocktail.webp" alt="" width="100" height="194" data-b="cocktail"><span></span></button></li>`;
