@@ -11,7 +11,7 @@ window.NIGHTS = [
 // what the regulars say on Tattletale Tuesday
 window.GOSSIP = {
  bee:"Somebody's been stealing honey for his tea. I know who. I'm a bee, I can count.",
- cat:"I heard all eight of them arguing about the candle. I was only pretending to be asleep.",
+ cat:"I heard all of them arguing about the candle. I was only pretending to be asleep.",
  goose:"One of the gods is scared of me. I won't say which. It's four of them.",
  goat:"A duke cried at a wedding last week. It wasn't his wedding. I ate the hankie.",
  moth:"Two of them have the same tattoo, and neither of them will talk about it.",
