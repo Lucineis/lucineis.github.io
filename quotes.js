@@ -1,8 +1,5 @@
 // What the men wrote under the coaster: series, man, name, line (1 at the end means he only thought it)
 window.QUOTES=[
-["what-the-tide-keeps","brannock","Brannock","It was not loose. I was at it with the pliers until four in the morning.",1],
-["what-the-tide-keeps","bram","Bram","That's a good shelf. It's a really good shelf. It's going to have to go.",1],
-["what-the-tide-keeps","osk","Osk","It's only a chin. I've seen four hundred chins. I don't know why this one's got my attention.",1],
 ["luci-warhammer","actaeon","Actaeon","I am not hovering, my lady. I am stationed. Closely."],
 ["luci-warhammer","cassius","Cassius","Careful, wife. I might start to enjoy this."],
 ["luci-warhammer","fulgrim","Fulgrim","Do not get up. Actually, do. The view of me is better from there."],
@@ -115,5 +112,26 @@ window.QUOTES=[
 ["sorrow-burns-clean","inigo","Inigo","Lovely fellow. I've got his watch."],
 ["sorrow-burns-clean","warren","Warren","Make it a long one. I want to miss absolutely everything."],
 ["sorrow-burns-clean","hollis","Hollis","He brought flowers. I've entered them as a liability."],
-["sorrow-burns-clean","hector","Hector","I told you that I don't respond to music. That was untrue."]
+["sorrow-burns-clean","hector","Hector","I told you that I don't respond to music. That was untrue."],
+["what-the-tide-keeps","ronan","Ronan","Get that cat OFF ME!"],
+["what-the-tide-keeps","harlan","Harlan","You'll be fed at six. You'll be asked at seven. You may be rude in between."],
+["what-the-tide-keeps","lysander","Lysander","Flat? Flat? I've sunk navies."],
+["what-the-tide-keeps","rook","Rook","Is that gravy? Somebody describe it to me. Slowly."],
+["what-the-tide-keeps","cormac","Cormac","I'm not slow. You've only ever met people who were leaving."],
+["what-the-tide-keeps","aksel","Aksel","I didn't start it. I sat them next to each other."],
+["what-the-tide-keeps","maelor","Maelor","This is not a kiss. It is an administrative matter. If she dies in here, there'll be paperwork."],
+["what-the-tide-keeps","severin","Severin","You're slouching. You look like a comma."],
+["what-the-tide-keeps","cyprian","Cyprian","I've a short contract here. Don't bother with the back."],
+["what-the-tide-keeps","everard","Everard","It has shrunk."],
+["what-the-tide-keeps","calix","Calix","Are we all in? I make it nineteen. That's right, isn't it?"],
+["what-the-tide-keeps","ajax","Ajax","I'm the original."],
+["what-the-tide-keeps","idris","Idris","I can do nine plates. I've got a reference from a shark."],
+["what-the-tide-keeps","dashiell","Dashiell","He was tremendously good-looking. You'll want to put that down first."],
+["what-the-tide-keeps","ansel","Ansel","I've only been alive since Tuesday, and I'm already in love with your elbows."],
+["what-the-tide-keeps","bram","Bram","That's a good shelf. It's a really good shelf. It's going to have to go.",1],
+["what-the-tide-keeps","brannock","Brannock","I'd do it. I'd not mind. She smells nice."],
+["what-the-tide-keeps","fergus","Fergus","You're cold. You're an idiot. Arms up."],
+["what-the-tide-keeps","osk","Osk","It's only a chin. I've seen four hundred chins. I don't know why this one's got my attention.",1],
+["what-the-tide-keeps","velour","Velour","It's not glitter. It's an emission of dread."],
+["what-the-tide-keeps","vael","Vael","I've been worshiped. I've been cursed, and nailed down, and built on. Nobody ever said good night to me."]
 ];
