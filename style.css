@@ -181,3 +181,5 @@ html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 .pic.man{aspect-ratio:auto;max-height:60vh;object-fit:cover;object-position:50% 0}
 .ttl{font-size:18px;font-weight:600;margin-top:5px;color:var(--cream)}.ttl+.kind{margin-top:3px}
 .says{font:400 25px/1.25 var(--h);color:#fff0d2;text-wrap:balance}button.go{width:100%}button.go.no{cursor:pointer}
+/* the words sit in the middle, over their cards */
+.open h2,.open .lede,.mood h2,.mood .lede{text-align:center;margin-inline:auto;text-wrap:balance}.mood .pick{justify-content:center}
