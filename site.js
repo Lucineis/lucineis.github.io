@@ -94,8 +94,15 @@ function shake(){const want=TASTE.map(k=>+$("#mix-"+k).value),far=s=>TASTE.reduc
  out.querySelector("h3").textContent=s.name;out.querySelector("p").textContent=`${s.kind}. Tastes like ${s.notes}.`}
 // one fortune a day under the coaster, and more if you keep flipping
 const FORTUNE=["Somebody mean is about to be very nice to you. Only you.","Don't sign anything tonight. Especially if he's handsome.","He noticed. He's pretending he didn't.","A goose will be involved.","You'll say you're only staying for one chapter. You won't.","The one you skipped is thinking about you.","Beware of tall men holding candles. Or don't.","He's older than he looks, and sorrier than he sounds.","Your next favorite is one you haven't met yet.","If he tells you to run, he's giving you a head start.","Somebody in this bar would burn down a kingdom for you. It's not the cat.","You're somebody's bad idea tonight. Congratulations.","Eat something first. He'll ask.","He keeps the letter. He always keeps the letter.","Tonight's lucky number is however many cats you can see.","The villain's right about one thing. It's you."];
-let fo=0;{const d=new Date();fo=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%FORTUNE.length}
-function flip(){const c=$(".coaster"),on=c.classList.toggle("over");if(on){c.querySelector(".back").textContent=FORTUNE[fo%FORTUNE.length];fo++}c.setAttribute("aria-pressed",on)}
+// the men write on the coasters: one line for tonight, then a shuffled stack
+const SAID=window.QUOTES||[];let deck=[],spun=0;
+function flip(){const c=$(".coaster"),b=c.querySelector(".back"),w=$(".who");let q;
+ if(!spun&&SAID.length){const d=new Date();q=SAID[((d.getFullYear()*372+d.getMonth()*31+d.getDate())*37)%SAID.length]}
+ else if(SAID.length){if(!deck.length)deck=SAID.map(x=>[Math.random(),x]).sort((a,z)=>a[0]-z[0]).map(x=>x[1]);q=deck.pop()}
+ c.classList.remove("spin");void c.offsetWidth;c.classList.add("over","spin");spun++;
+ if(!q){b.textContent=FORTUNE[Math.random()*FORTUNE.length|0];return}
+ const s=S.find(x=>x.id===q[0]);b.innerHTML=`<q></q><b></b>`;b.querySelector("q").textContent=q[3];b.style.fontSize=q[3].length>84?"17px":q[3].length>46?"19px":"23px";b.querySelector("b").textContent=q[2]+(q[4]?", in his head":"");
+ w.innerHTML=`<a href="${url(s)}#${q[1]}">Go bother ${q[2]}</a><span>${s.name}</span><span>Tap the coaster for another</span>`}
 // little paw prints wherever you tap
 const PAW='<svg viewBox="0 0 24 24" fill="currentColor">'+I.paw+'</svg>';
 function pawprint(e){const p=document.createElement("span");p.className="pawprint";p.style.left=e.pageX+"px";p.style.top=e.pageY+"px";p.style.setProperty("--r",(Math.random()*50-25)+"deg");p.innerHTML=PAW;document.body.append(p);setTimeout(()=>p.remove(),1700)}
