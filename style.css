@@ -160,3 +160,5 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bor
  .room{top:auto;height:92vw;-webkit-mask:linear-gradient(#0000,#000 34%,#000 90%,#0000);mask:linear-gradient(#0000,#000 34%,#000 90%,#0000)}
  .room img{height:auto;object-fit:fill}.room i:nth-of-type(2){top:0}
 }
+/* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
+html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
