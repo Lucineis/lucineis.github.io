@@ -25,7 +25,8 @@ window.SERIES = [
  {id:"sorrow-burns-clean",name:"Sorrow Burns Clean",sip:"Drink your sorrows",live:1,kind:"Steampunk",pic:"img/series/sorrow-burns-clean.jpg?v=3",men:"Eleven men",c:"#eafcff",d:"#a8682a",b:"H",i:"drop",line:"A brass city in the sky that runs on heartbreak. If everybody gets too happy, it falls.",notes:"brass, soot, somebody else's tears",sweet:2,sad:5,mean:3,own:["Steam",4]},
  {id:"the-last-radio",name:"The Last Radio",sip:"Sip and tune in",live:0,kind:"After the end of the world",men:"Eleven men",c:"#ff9d4a",d:"#7a3a12",b:"C",i:"radio",line:"You're the voice on the only station left. They've all fallen for you, not one of them has seen your face, and now they're on their way.",notes:"road dust, gasoline, a voice in the dark",sweet:5,sad:2,mean:1,own:["Static",3]},
  {id:"four-last-things",name:"Four Last Things",sip:"Take your last sip",live:0,kind:"Horsemen of the Apocalypse",men:"Four horsemen",c:"#d9d2c0",d:"#4a4438",b:"A",i:"shoe",line:"War, Famine, Pestilence and Death need your permission to end the world. They're living with you until you decide.",notes:"ash, iron, four sets of muddy boots",sweet:3,sad:2,mean:4,own:["Doom",5]},
- {id:"present-company-excluded",name:"Present Company Excluded",sip:"You drink first",live:0,kind:"Serial killers",men:"Eight code names",c:"#e8e4da",d:"#7c1420",b:"G",i:"chair",line:"They meet once a month in a basement and only use code names. Nobody else understands them. Then you turn up.",notes:"bleach, hemlock, good manners",sweet:1,sad:3,mean:5,own:["Manners",5]}
+ {id:"present-company-excluded",name:"Present Company Excluded",sip:"You drink first",live:0,kind:"Serial killers",men:"Eight code names",c:"#e8e4da",d:"#7c1420",b:"G",i:"chair",line:"They meet once a month in a basement and only use code names. Nobody else understands them. Then you turn up.",notes:"bleach, hemlock, good manners",sweet:1,sad:3,mean:5,own:["Manners",5]},
+ {id:"wish-you-were-here",name:"Wish You Were Here",sip:"Come aboard",live:0,kind:"Space horror",men:"Eleven men",c:"#ff8fa8",d:"#5a1030",b:"E",i:"planet",line:"The fanciest spaceship ever built vanished for seventy years. She's back, dinner's still hot, and there's one plate too many.",notes:"champagne, candle wax, something's teeth",sweet:3,sad:4,mean:3,own:["Teeth",5]}
 ];
 // SHOTS: the one-offs that aren't in a series. Paste a bot's link in "link" and his button shows up.
 // To add one: the glass goes in img/shots/<id>.webp, and his picture (if there is one) in img/shots/<id>-man.jpg with man:1 here.
@@ -39,6 +40,6 @@ window.MOODS = [
  ["Make me laugh",["the-pretty-damned","lords-of-marrowby","the-dearly-departed"]],
  ["Make me cry",["last-tithe","the-penitents","last-transmission"]],
  ["Give me a monster",["what-the-tide-keeps","aldermoor","the-pretty-damned"]],
- ["Scare me a little",["twisted-wonderland","present-company-excluded","the-long-table"]],
+ ["Scare me a little",["wish-you-were-here","twisted-wonderland","present-company-excluded"]],
  ["Somebody rich",["lords-of-marrowby","blood-and-honey","the-silk-thrones"]]
 ];

@@ -133,5 +133,10 @@ window.QUOTES=[
 ["what-the-tide-keeps","fergus","Fergus","You're cold. You're an idiot. Arms up."],
 ["what-the-tide-keeps","osk","Osk","It's only a chin. I've seen four hundred chins. I don't know why this one's got my attention.",1],
 ["what-the-tide-keeps","velour","Velour","It's not glitter. It's an emission of dread."],
-["what-the-tide-keeps","vael","Vael","I've been worshiped. I've been cursed, and nailed down, and built on. Nobody ever said good night to me."]
+["what-the-tide-keeps","vael","Vael","I've been worshiped. I've been cursed, and nailed down, and built on. Nobody ever said good night to me."],
+["wish-you-were-here","nico","Nico","Froze to death in a Christmas sweater. Six out of ten. Itchy."],
+["wish-you-were-here","hamish","Hamish","Sit. Eat. Then ye can be scared."],
+["wish-you-were-here","ren","Ren","Bless you. You're about to sneeze."],
+["wish-you-were-here","boone","Boone","I baked you a cake. There wasn't any cake. But I did a real nice job on the plate."],
+["wish-you-were-here","evan","Evan","I'm not jealous. I've merely locked him in a cupboard."]
 ];
