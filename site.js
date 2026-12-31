@@ -30,6 +30,7 @@ apple:'<path d="M12 8c6-4 10 0 9 6-1 5-5 9-9 7-4 2-8-2-9-7C2 8 6 4 12 8zM12 7c0-
 radio:'<path d="M3 9h18v12H3zM6 12v6h6v-6zm9 1v1.500h4V13zm0 3v1.500h4V16z" fill-rule="evenodd"/><path d="M7 9L17 2" stroke="currentColor" stroke-width="1.600"/>',
 chair:'<path d="M6 2h12v11h1v3h-1v6h-2.500v-6h-7v6H6v-6H5v-3h1zm2.500 2.500V13h7V4.500z" fill-rule="evenodd"/>',
 lamp:'<path d="M2 9c4 0 5 2 7 2h2c0-3 4-3 4 0 4 0 7-1 8-3 0 6-5 9-8 10l2 3H8l2-3c-5-1-4-7-8-7z"/>',
+trap:'<path d="M12 22C3 20 1 9 5 3c4 5 6 11 7 19zM12 22c9-2 11-13 7-19-4 5-6 11-7 19z"/><path d="M6 3l5 2M8 7l5 1M9.500 11l4 .5M18 3l-5 2M16 7l-5 1M14.500 11l-4 .5" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/>',
 shoe:'<path d="M12 2c7 0 10 6 9 12l-2 8h-5l2-9c1-4-1-6-4-6S7 9 8 13l2 9H5l-2-8C2 8 5 2 12 2z"/>',
 book:'<path d="M12 6C9 3 5 3 1 4v15c4-1 8-1 11 2 3-3 7-3 11-2V4c-4-1-8-1-11 2zm-1 2v9M13 8v9"/>',
 drop:'<path d="M12 1c5 8 7 10 7 14a7 7 0 0 1-14 0c0-4 2-6 7-14z"/>',

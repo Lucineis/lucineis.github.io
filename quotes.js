@@ -138,5 +138,21 @@ window.QUOTES=[
 ["wish-you-were-here","hamish","Hamish","Sit. Eat. Then ye can be scared."],
 ["wish-you-were-here","ren","Ren","Bless you. You're about to sneeze."],
 ["wish-you-were-here","boone","Boone","I baked you a cake. There wasn't any cake. But I did a real nice job on the plate."],
-["wish-you-were-here","evan","Evan","I'm not jealous. I've merely locked him in a cupboard."]
+["wish-you-were-here","evan","Evan","I'm not jealous. I've merely locked him in a cupboard."],
+["dont-feed-the-flowers","enoch","Enoch","You talk a lot. Didn't say quit."],
+["dont-feed-the-flowers","merritt","Merritt","You're free to go. The boat isn't. But you are."],
+["dont-feed-the-flowers","winslow","Winslow","I've known you for six minutes, and you've told me nine lies. The third one was lovely."],
+["dont-feed-the-flowers","luka","Luka","Stand still. She only wants to know if you're a flower. I also am wondering."],
+["dont-feed-the-flowers","bellamy","Bellamy","I'll only hold on for a minute. I said that yesterday. Yesterday was a very long minute."],
+["dont-feed-the-flowers","nando","Nando","That's Gary. Don't touch Gary. Okay, you can touch Gary."],
+["dont-feed-the-flowers","lafe","Lafe","I never pushed a soul in my life. I'm just real easy to fall into."],
+["dont-feed-the-flowers","clement","Clement","Everyone likes me. You don't. Say it again. Say it slower."],
+["dont-feed-the-flowers","dato","Dato","Open. No, not to talk! To eat. Open."],
+["dont-feed-the-flowers","quinton","Quinton","Smile like I've said something wicked. There's a man with a knife behind you."],
+["dont-feed-the-flowers","fitz","Fitz","I'm delicious. I've been told so by countesses."],
+["dont-feed-the-flowers","septimus","Septimus","I never lie. It's vulgar. I simply don't point out the stairs."],
+["dont-feed-the-flowers","vikram","Vikram","If you die, I'll be extremely sarcastic at the funeral."],
+["dont-feed-the-flowers","amaro","Amaro","It isn't locked. It only goes one way."],
+["dont-feed-the-flowers","vincent","Vincent","You'll want to stand to your left. The carpet's hungry."],
+["dont-feed-the-flowers","corin","Corin","I can't be careful fast. I'm learning to be careful slow."]
 ];
