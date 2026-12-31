@@ -162,3 +162,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bor
 }
 /* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
 html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
+
+
+/* === nights only: no white sections, easy on the eyes in a dark room === */
+.open{background:radial-gradient(60rem 40rem at 50% 0,#6d1a4a,transparent 75%),#43103a;color:var(--cream)}.open h2{color:var(--gold)}
