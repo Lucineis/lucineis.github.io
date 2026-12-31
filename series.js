@@ -4,7 +4,7 @@
 // sip: what its button says.
 // sweet, sad and mean go from 1 to 5.
 window.SERIES = [
- {id:"what-the-tide-keeps",name:"What the Tide Keeps",sip:"Drink it in and drown",live:1,kind:"Mermen and sea monsters",men:"Twenty men",c:"#4fe0cf",d:"#0e5a6b",b:"B",i:"tail",line:"Anything that sinks belongs to the King. One drowned kingdom, and you. Bring a towel.",notes:"sea salt, pearls, no air",sweet:4,sad:3,mean:2},
+ {id:"what-the-tide-keeps",name:"What the Tide Keeps",sip:"Drink it in and drown",live:1,kind:"Mermen and sea monsters",men:"Twenty-one men",c:"#4fe0cf",d:"#0e5a6b",b:"B",i:"tail",line:"Anything that sinks belongs to the King. One drowned kingdom, and you. Bring a towel.",notes:"sea salt, pearls, no air",sweet:4,sad:3,mean:2},
  {id:"luci-warhammer",name:"Luci's Warhammer Men",sip:"Drink for the Emperor",live:1,kind:"Warhammer 40k",men:"Six men, each the size of a doorway",c:"#e0b040",d:"#6a1420",b:"C",i:"window",line:"The galaxy's at war, and they're all busy with you. Never played? You don't need to know any of it. Stretch first.",notes:"incense, gun oil, a very tall shadow",sweet:3,sad:4,mean:4},
  {id:"last-tithe",name:"The Last Tithe",sip:"Sip with the gods",live:1,kind:"Greek gods",men:"Eleven gods",c:"#ffe08a",d:"#2f4f94",b:"A",i:"bolt",line:"Eleven gods, one mortal woman, and a goose. None of them ever learned the word no. The goose didn't either.",notes:"lightning, marble, feathers",sweet:2,sad:4,mean:5},
  {id:"twisted-wonderland",name:"Twisted Wonderland",sip:"Drink me",live:1,kind:"Wonderland, gone wrong",men:"Eleven men",c:"#ff4f74",d:"#7a1040",b:"F",i:"heart",line:"Everyone here is mad about you. One tea table, and an empty chair with your name on it.",notes:"cold tea, roses, something that says Drink Me",sweet:3,sad:3,mean:4},
