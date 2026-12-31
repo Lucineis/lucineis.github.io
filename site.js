@@ -54,7 +54,9 @@ const url=s=>HOME+s.id+"/",img=s=>s.pic||`img/series/${s.id}.jpg?v=2`;
 // cocktail glasses fill up whatever's left of the last shelf (24 spots fit every screen size)
 const drawn=`<svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-27-10-29-34z" fill="#ff6b9d"/><path d="M14 92h72c0 34-16 52-36 52S14 126 14 92zM50 144v44M28 190c6-4 38-4 44 0z" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="101" r="8" fill="#b01030"/><path d="M67 94c2-12 8-18 17-21" fill="none" stroke="#7fae5a" stroke-width="2.400"/></svg>`;
 const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass aria-label="A pink cocktail"><img class="bt wide" src="img/bottles/cocktail.webp" alt="" width="100" height="194" data-b="cocktail"><span></span></button></li>`;
-const glasses=()=>{const n=(24-(S.length+1)%24)%24;return glass.replace("</li>",pet("glass")+"</li>")+glass.repeat((n||24)-1)};
+// just enough cocktails to finish the last shelf, however many bottles fit across this screen
+const glasses=()=>{const cols=+getComputedStyle(document.documentElement).getPropertyValue("--cols")||3;return glass.repeat((cols-(S.length+1)%cols)%cols)};
+for(const w of[600,840,1120])matchMedia(`(min-width:${w}px)`).addEventListener("change",()=>draw());
 // only keep enough glasses to finish the last shelf, however wide the screen is
 const trim=()=>{const L=$(".shelf"),c=getComputedStyle(L).gridTemplateColumns.split(" ").length,k=c-(S.length+1)%c;L.querySelectorAll(".gl").forEach((g,i)=>g.style.display=i<k?"":"none")};addEventListener("resize",trim);
 let mood=0;
