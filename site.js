@@ -54,6 +54,20 @@ const drawn=`<svg viewBox="0 0 100 194"><path d="M21 108h58c-2 24-14 34-29 34s-2
 const glass=`<li class="gl" style="--c:#ff6b9d"><button class="btl" data-glass aria-label="A pink cocktail"><img class="bt wide" src="img/bottles/cocktail.webp" alt="" width="100" height="194" data-b="cocktail"><span></span></button></li>`;
 const glasses=()=>{const n=(24-(S.length+1)%24)%24;return n?glass.repeat(n-1)+glass.replace("</li>",pet("glass")+"</li>"):""};
 let mood=0;
+// the shots tray: one-off men, plus a dealer who hands you anybody in the bar
+const T=window.SHOTS||[],one=id=>T.find(s=>s.id===id),dealt=()=>window.QUOTES||[];
+const tray=()=>T.concat({id:"dealer",name:"Dealer's choice",c:"#ff8ad0"}).map(s=>`<li style="--c:${s.c}"><button class="shot" data-shot="${s.id}"><img src="img/shots/${s.id}.webp" alt="" width="300" height="420"><span>${s.name}${s.id==="dealer"?"<em>Deals you a man</em>":""}</span></button></li>`).join("");
+const still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+let last="";
+function deal(){const L=dealt().filter(x=>x[1]!==last&&by(x[0])&&by(x[0]).live),q=L[Math.random()*L.length|0];if(!q)return;last=q[1];const s=by(q[0]);
+ dlg.style.setProperty("--c",s.c);
+ dlg.innerHTML=`<div class="glow dealt"><img class="sh" src="img/shots/dealer.webp" alt=""></div><div class="in"><div class="top"><div><h2 id="pn"></h2><p class="kind"></p></div><button class="x" aria-label="Close">&times;</button></div><p class="says"></p><a class="go" href="${url(s)}#${q[1]}">Go bother him</a><button class="go no" data-shot="dealer">Deal me another</button></div>`;
+ dlg.querySelector("h2").textContent=q[2];dlg.querySelector(".kind").textContent=s.name+(q[4]?". He's thinking:":". He says:");dlg.querySelector(".says").textContent="“"+q[3]+"”";
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+// tip the glass back, then show who was in it
+function drink(b){const id=b.dataset.shot,go=()=>id==="dealer"?deal():location.hash==="#"+id?route():location.hash=id,g=b.querySelector("img");
+ if(!g||still()||!g.animate)return go();
+ b.disabled=true;g.animate([{transform:"none"},{transform:"translateY(-26px) rotate(-8deg)",offset:.35},{transform:"translateY(-34px) rotate(-62deg)",offset:.72},{transform:"translateY(-34px) rotate(-62deg)"}],{duration:620,easing:"ease-in-out"}).finished.catch(()=>0).then(()=>{b.disabled=false;go()})}
 // WHAT NIGHT IS IT? You can peek at any night by adding ?day=friday, ?day=valentines or ?day=newyear to the address.
 const DAYS=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"],peek=(new URLSearchParams(location.search).get("day")||"").toLowerCase(),now=new Date(),md=(now.getMonth()+1)*100+now.getDate(),
  nye=peek==="newyear"||!peek&&(md===1231||md===101),vday=peek==="valentines"||!peek&&md>=210&&md<=214,wd=DAYS.includes(peek)?DAYS.indexOf(peek):now.getDay(),
@@ -61,7 +75,7 @@ const DAYS=["sunday","monday","tuesday","wednesday","thursday","friday","saturda
 const store={get(k){try{return JSON.parse(localStorage.getItem("vp-"+k))}catch{return null}},set(k,v){try{localStorage.setItem("vp-"+k,JSON.stringify(v))}catch{}}};
 const R=window.REGULARS,ALL=Object.keys(R).length,met=new Set((store.get("met")||[]).filter(k=>R[k])),pet=at=>Object.keys(R).filter(k=>R[k].at===at).map(k=>`<button class="pet ${R[k].cat?"kit":""} p-${k}" data-pet="${k}" aria-label="${R[k].name}"><svg viewBox="0 0 60 60" aria-hidden="true">${R[k].art}</svg></button>`).join("");
 function draw(){
- $(".shelf").innerHTML=S.concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${art(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}${s.id===store.get("usual")?"<em>Your usual</em>":""}${night&&s.id===night.special?`<em class="spec">Tonight's special</em>`:""}</span></button>${pet(s.id)}</li>`).join("")+glasses();guests();
+ $(".shelf").innerHTML=S.concat(Q).map(s=>`<li style="--c:${s.c}"><button class="btl ${s.live?"":"off"}" data-id="${s.id}">${art(s)}<span>${s.name}${s.live?"":"<em>Soon</em>"}${s.id===store.get("usual")?"<em>Your usual</em>":""}${night&&s.id===night.special?`<em class="spec">Tonight's special</em>`:""}</span></button>${pet(s.id)}</li>`).join("")+glasses();$(".tray").innerHTML=tray();guests();
  $(".cards").innerHTML=S.filter(s=>s.live).map(s=>`<a class="card" href="${url(s)}"><img src="${img(s)}" alt="" loading="lazy" width="1200" height="630"><div><h3>${s.name}</h3><p>${s.line}</p><b>${s.sip||"Take a sip"}</b></div></a>`).join("");
  $(".pick").innerHTML=MOODS.map((m,i)=>`<button data-mood="${i}" aria-pressed="${i===mood}">${m[0]}</button>`).join("");pours();
 }
@@ -109,12 +123,13 @@ function pawprint(e){const p=document.createElement("span");p.className="pawprin
 const dlg=$("#pour"),cap=t=>t[0].toUpperCase()+t.slice(1);
 function pour(s){
  dlg.style.setProperty("--c",s.c);
- dlg.innerHTML=`${s.live?`<img class="pic" src="${img(s)}" alt="">`:`<div class="glow">${art(s)}</div>`}<div class="in"><div class="top"><div><h2 id="pn">${s.name}</h2><p class="kind">${s.kind}. ${s.men}.</p></div><button class="x" aria-label="Close">&times;</button></div><p>${s.line}</p><p><b>Tastes like:</b> ${s.notes}.</p><div class="meter">${["sweet","sad","mean"].map(k=>`<div><span>${cap(k)}</span><i style="--w:${s[k]*20}%" role="img" aria-label="${s[k]} out of 5"></i></div>`).join("")}${s.own?`<div class="own${s.own[1]>5?" spillbar":""}" style="--c:${s.c}"><span>${s.own[0]}</span><i style="--w:${Math.min(5,s.own[1])*20}%" role="img" aria-label="${s.own[1]} out of 5"></i></div>`:""}</div>${s.live?`<a class="go" href="${url(s)}">${s.sip||"Take a sip"}</a>`:`<p class="go no">This one's still being mixed. Its website is coming soon.</p>`}</div>`;
+ dlg.innerHTML=`${s.title?s.man?`<img class="pic man" src="img/shots/${s.id}-man.jpg" alt="">`:`<div class="glow"><img class="sh" src="img/shots/${s.id}.webp" alt=""></div>`:s.live?`<img class="pic" src="${img(s)}" alt="">`:`<div class="glow">${art(s)}</div>`}<div class="in"><div class="top"><div><h2 id="pn">${s.name}</h2>${s.title?`<p class="ttl">${s.title}</p>`:""}<p class="kind">${s.kind}.${s.men?` ${s.men}.`:""}</p></div><button class="x" aria-label="Close">&times;</button></div><p>${s.line}</p><p><b>Tastes like:</b> ${s.notes}.</p><div class="meter">${["sweet","sad","mean"].map(k=>`<div><span>${cap(k)}</span><i style="--w:${s[k]*20}%" role="img" aria-label="${s[k]} out of 5"></i></div>`).join("")}${s.own?`<div class="own${s.own[1]>5?" spillbar":""}" style="--c:${s.c}"><span>${s.own[0]}</span><i style="--w:${Math.min(5,s.own[1])*20}%" role="img" aria-label="${s.own[1]} out of 5"></i></div>`:""}</div>${s.title?s.link?`<a class="go" href="${s.link}" target="_blank" rel="noopener">Knock him back</a>`:`<p class="go no">He's still being poured. His link's coming soon.</p>`:s.live?`<a class="go" href="${url(s)}">${s.sip||"Take a sip"}</a>`:`<p class="go no">This one's still being mixed. Its website is coming soon.</p>`}</div>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
-function route(){if(location.hash==="#surprise"){const L=S.filter(s=>s.live);history.replaceState(null,"","#"+L[Math.random()*L.length|0].id)}const s=by(location.hash.slice(1));s?pour(s):dlg.open&&dlg.close()}
+function route(){if(location.hash==="#surprise"){const L=S.filter(s=>s.live);history.replaceState(null,"","#"+L[Math.random()*L.length|0].id)}const s=by(location.hash.slice(1))||one(location.hash.slice(1));s?pour(s):dlg.open&&dlg.close()}
 document.addEventListener("click",e=>{
- const door=e.target.closest(".card,.go[href]");if(door)store.set("usual",door.getAttribute("href").slice(HOME.length,-1));
+ const door=e.target.closest(".card,.go[href]");if(door&&by(door.getAttribute("href").slice(HOME.length).split("/")[0]))store.set("usual",door.getAttribute("href").slice(HOME.length).split("/")[0]);
+ const sh=e.target.closest("[data-shot]");if(sh){drink(sh);return}
  const b=e.target.closest("[data-id]"),m=e.target.closest("[data-mood]");
  if(b){let id=b.dataset.id;if(id==="surprise"){const L=S.filter(s=>s.live);id=L[Math.random()*L.length|0].id}
   if(location.hash==="#"+id)route();else location.hash=id}
@@ -128,7 +143,7 @@ document.addEventListener("click",e=>{
  else if(e.target===dlg||e.target.closest(".x"))dlg.close();
  else if(!e.target.closest("a,button,input,dialog,label"))pawprint(e);
 });
-dlg.addEventListener("close",()=>{if(by(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search)});
+dlg.addEventListener("close",()=>{if(by(location.hash.slice(1))||one(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search)});
 addEventListener("hashchange",route);
 draw();route();
 // every few seconds, one bottle fizzes

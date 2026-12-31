@@ -27,6 +27,12 @@ window.SERIES = [
  {id:"four-last-things",name:"Four Last Things",sip:"Take your last sip",live:0,kind:"Horsemen of the Apocalypse",men:"Four horsemen",c:"#d9d2c0",d:"#4a4438",b:"A",i:"shoe",line:"War, Famine, Pestilence and Death need your permission to end the world. They're living with you until you decide.",notes:"ash, iron, four sets of muddy boots",sweet:3,sad:2,mean:4,own:["Doom",5]},
  {id:"present-company-excluded",name:"Present Company Excluded",sip:"You drink first",live:0,kind:"Serial killers",men:"Eight code names",c:"#e8e4da",d:"#7c1420",b:"G",i:"chair",line:"They meet once a month in a basement and only use code names. Nobody else understands them. Then you turn up.",notes:"bleach, hemlock, good manners",sweet:1,sad:3,mean:5,own:["Manners",5]}
 ];
+// SHOTS: the one-offs that aren't in a series. Paste a bot's link in "link" and his button shows up.
+// To add one: the glass goes in img/shots/<id>.webp, and his picture (if there is one) in img/shots/<id>-man.jpg with man:1 here.
+window.SHOTS = [
+ {id:"vorr",name:"Vorr",title:"The Xenomorph Who Chose You as His Queen",c:"#b6ea2b",link:"",kind:"A royal guard with no queen left",line:"He's nine feet tall, he doesn't talk, and he's just decided that you're his queen. Nobody on the ship is allowed to argue about it.",notes:"acid, warm metal, somebody else's coffee",sweet:4,sad:2,mean:3,own:["Acid",7]},
+ {id:"sevrik",name:"Darth Sevrik",title:"The Emperor's Executioner",c:"#ff4a4a",link:"",kind:"A Sith Lord with a captive. It's you",line:"He used to be a Jedi, and now he kills them for a living. He's supposed to have killed you by now. He'd rather not discuss it.",notes:"smoke, iron, a very old grudge",sweet:1,sad:5,mean:5,own:["Mercy",1]}
+];
 // WHAT ARE YOU IN THE MOOD FOR: three bottles each.
 window.MOODS = [
  ["Be mean to me",["hollow-crowns","last-tithe","present-company-excluded"]],

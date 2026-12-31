@@ -166,3 +166,18 @@ html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 
 /* === nights only: no white sections, easy on the eyes in a dark room === */
 .open{background:radial-gradient(60rem 40rem at 50% 0,#6d1a4a,transparent 75%),#43103a;color:var(--cream)}.open h2{color:var(--gold)}
+
+/* the shots tray */
+.shots{padding:42px 12px 0;text-align:center}.shots h2{font-size:clamp(30px,7vw,44px)}.shots>p{margin:8px auto 0;max-width:36ch;text-wrap:balance}
+.tray{list-style:none;margin:30px auto 0;padding:0 14px;width:min(100%,760px);display:flex;flex-wrap:wrap;justify-content:center}
+.tray li{flex:0 0 min(220px,33.333%);display:flex;background:radial-gradient(75% 55% at 50% 62%,color-mix(in srgb,var(--c) 34%,transparent),transparent 72%)}
+.shot{flex:1;display:flex;flex-direction:column;justify-content:flex-end;-webkit-tap-highlight-color:transparent}
+.shot img{display:block;width:92%;height:clamp(136px,40vw,236px);margin:0 auto -4px;object-fit:contain;object-position:50% 100%;transform-origin:50% 80%;transition:transform .25s;filter:drop-shadow(0 5px 5px #14040f99)}
+.shot:hover img{transform:translateY(-6px) rotate(-3deg)}
+.shot span{min-height:62px;display:flex;flex-direction:column;justify-content:center;padding:9px 5px 10px;font-size:15px;line-height:1.2;font-weight:600;background:linear-gradient(#fff0c4 0 2px,#d9a552 2px 6px,#7d4a1e 6px,#4a2410);box-shadow:0 12px 14px -6px #000a}
+.tray li:first-child span{border-radius:0 0 0 26px}.tray li:last-child span{border-radius:0 0 26px 0}
+.shot em{font-style:normal;font-weight:500;font-size:13px;color:var(--gold)}
+.glow .sh{height:206px;width:auto;max-width:80%;object-fit:contain;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--c) 55%,transparent))}
+.pic.man{aspect-ratio:auto;max-height:66vh;object-fit:cover;object-position:50% 12%}
+.ttl{font-size:18px;font-weight:600;margin-top:5px;color:var(--cream)}.ttl+.kind{margin-top:3px}
+.says{font:400 25px/1.25 var(--h);color:#fff0d2;text-wrap:balance}button.go{width:100%}button.go.no{cursor:pointer}
