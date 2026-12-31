@@ -178,6 +178,6 @@ html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 .tray li:first-child span{border-radius:0 0 0 26px}.tray li:last-child span{border-radius:0 0 26px 0}
 .shot em{font-style:normal;font-weight:500;font-size:13px;color:var(--gold)}
 .glow .sh{height:206px;width:auto;max-width:80%;object-fit:contain;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--c) 55%,transparent))}
-.pic.man{aspect-ratio:auto;max-height:66vh;object-fit:cover;object-position:50% 12%}
+.pic.man{aspect-ratio:auto;max-height:60vh;object-fit:cover;object-position:50% 0}
 .ttl{font-size:18px;font-weight:600;margin-top:5px;color:var(--cream)}.ttl+.kind{margin-top:3px}
 .says{font:400 25px/1.25 var(--h);color:#fff0d2;text-wrap:balance}button.go{width:100%}button.go.no{cursor:pointer}

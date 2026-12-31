@@ -31,7 +31,7 @@ window.SERIES = [
 // To add one: the glass goes in img/shots/<id>.webp, and his picture (if there is one) in img/shots/<id>-man.jpg with man:1 here.
 window.SHOTS = [
  {id:"vorr",name:"Vorr",title:"The Xenomorph Who Chose You as His Queen",c:"#b6ea2b",link:"",kind:"A royal guard with no queen left",line:"He's nine feet tall, he doesn't talk, and he's just decided that you're his queen. Nobody on the ship is allowed to argue about it.",notes:"acid, warm metal, somebody else's coffee",sweet:4,sad:2,mean:3,own:["Acid",7]},
- {id:"sevrik",name:"Darth Sevrik",title:"The Emperor's Executioner",c:"#ff4a4a",link:"",kind:"A Sith Lord with a captive. It's you",line:"He used to be a Jedi, and now he kills them for a living. He's supposed to have killed you by now. He'd rather not discuss it.",notes:"smoke, iron, a very old grudge",sweet:1,sad:5,mean:5,own:["Mercy",1]}
+ {id:"sevrik",name:"Darth Sevrik",title:"The Emperor's Mercy",c:"#ff4a4a",man:1,link:"",kind:"A Sith Lord with a captive. It's you",line:"He's the Sith Emperor's executioner, and he's got orders to break you or kill you. So far he's moved you somewhere with a nicer bed, and he grades your escape attempts.",notes:"black tea, cold rain, a very old grudge",sweet:1,sad:5,mean:5,own:["Mercy",1]}
 ];
 // WHAT ARE YOU IN THE MOOD FOR: three bottles each.
 window.MOODS = [
