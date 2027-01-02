@@ -2,9 +2,14 @@
    Add this line to a new site, just before </body>, and it's counted too:
    <script src="/alive/count.js" defer></script>
    No cookies, and nothing personal is kept. To stop counting your own visits, open
-   https://lucineis.github.io/#toggle-goatcounter once in each browser you use. */
+   https://lucineis.github.io/#itsme once in each browser you use (#countme turns it back on). */
 (()=>{
 if(window.__luciCount)return;window.__luciCount=1;
+// "it's me": don't count this browser. Safe to open as often as you like
+const me=()=>{const h=location.hash;if(h!=="#itsme"&&h!=="#countme")return;
+ let ok=true;try{h==="#itsme"?localStorage.setItem("skipgc","t"):localStorage.removeItem("skipgc")}catch(e){ok=false}
+ setTimeout(()=>alert(!ok?"This browser won't let me remember that, so your visits will still count here.":h==="#itsme"?"Hi Luci! Your visits and taps won't be counted in this browser.":"Okay, this browser counts again."),300)};
+me();addEventListener("hashchange",me);
 const site=location.pathname.split("/")[1]||"",q=[],seen=new Set;
 const gc=window.goatcounter=window.goatcounter||{};
 gc.path=()=>location.pathname.replace(/index\.html$/,"");   // leave ?v=3 and the like out of the list
